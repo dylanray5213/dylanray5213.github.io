@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRE over IPsec VPN | Dylan Lightfoot</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b111c;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        nav {
+            background: #0b111c;
+            border-bottom: 1px solid #334155;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            padding: 75px 8%;
+            background: linear-gradient(120deg, #0b111c, #10283b);
+            border-bottom: 1px solid #334155;
+        }
+
+        .eyebrow {
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        h2 {
+            border-left: 4px solid #0284c7;
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            color: #38bdf8;
+            margin-top: 0;
+        }
+
+        p {
+            color: #cbd5e1;
+        }
+
+        .hero p {
+            max-width: 850px;
+            font-size: 18px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 25px;
+        }
+
+        section {
+            padding: 35px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 4px;
+            background: #10283b;
+            border: 1px solid #245475;
+            border-radius: 6px;
+            color: #38bdf8;
+            font-size: 13px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #087ba5;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .button:hover {
+            background: #0369a1;
+        }
+
+        .topology {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        svg {
+            width: 100%;
+            min-width: 600px;
+            height: auto;
+        }
+
+        .caption {
+            font-size: 14px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            color: #38bdf8;
+            background: #111827;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        pre {
+            background: #080d16;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            color: #7dd3fc;
+            font-size: 14px;
+        }
+
+        .note {
+            background: #111827;
+            border-left: 4px solid #38bdf8;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 45px 6%;
+            }
+
+            nav {
+                padding: 15px;
+            }
+
+            main {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="../index.html">DL | Portfolio</a>
+    <a href="../index.html#projects">Back to Projects</a>
+</nav>
+
+<header class="hero">
+    <div class="eyebrow">Academic Project | Network Security</div>
+
+    <h1>GRE over IPsec VPN</h1>
+
+    <h3>Secure Site-to-Site Connectivity and Dynamic Routing</h3>
+
+    <p>
+        A Cisco GNS3 network security lab demonstrating the
+        implementation of GRE tunneling, IPsec protection,
+        OSPF dynamic routing, and connectivity between
+        geographically separated network environments.
+    </p>
+
+    <div>
+        <span class="tag">GNS3</span>
+        <span class="tag">Cisco IOS</span>
+        <span class="tag">GRE</span>
+        <span class="tag">IPsec</span>
+        <span class="tag">OSPF</span>
+        <span class="tag">VPN</span>
+        <span class="tag">Network Security</span>
+    </div>
+
+    <a class="button" href="#topology">Explore Network Topology</a>
+</header>
+
+<main>
+
+    <section>
+        <h2>Project Overview</h2>
+
+        <p>
+            This project was developed as part of my CYS 484
+            academic coursework. The lab focused on configuring
+            a secure communication architecture between two
+            separate local area networks connected through a
+            simulated Internet Service Provider.
+        </p>
+
+        <p>
+            Generic Routing Encapsulation (GRE) provides a
+            logical point-to-point tunnel between the two
+            endpoint routers. IPsec adds cryptographic protection
+            to the GRE traffic, while OSPF provides dynamic
+            routing between the remote network environments.
+        </p>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Environment</h3>
+                <p>
+                    GNS3 virtual networking environment using
+                    Cisco 3725 routers, Ethernet switches,
+                    and virtual PCs.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Primary Objective</h3>
+                <p>
+                    Configure an IPsec-protected GRE tunnel
+                    between two remote networks across a
+                    simulated WAN infrastructure.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Project Category</h3>
+                <p>
+                    Enterprise networking, network security,
+                    VPN architecture, and infrastructure routing.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="topology">
+        <h2>Network Topology</h2>
+
+        <div class="topology">
+
+            <svg viewBox="0 0 900 510"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Two LANs connected through routers R1 and R2, with a GRE over IPsec tunnel across a simulated ISP">
+
+                <!-- Physical WAN connections -->
+
+                <g stroke="#94a3b8" stroke-width="3" fill="none">
+                    <path d="M390 85 L180 190"/>
+                    <path d="M510 85 L720 190"/>
+                    <path d="M180 250 V330"/>
+                    <path d="M720 250 V330"/>
+                    <path d="M180 380 V430"/>
+                    <path d="M720 380 V430"/>
+                </g>
+
+                <!-- GRE tunnel -->
+
+                <path d="M240 220 H660"
+                      stroke="#38bdf8"
+                      stroke-width="4"
+                      stroke-dasharray="12 7"
+                      fill="none"/>
+
+                <!-- ISP router -->
+
+                <rect x="390" y="25" width="120" height="65"
+                      rx="12" fill="#12344b" stroke="#38bdf8"/>
+
+                <text x="450" y="52" text-anchor="middle"
+                      fill="#38bdf8" font-size="18"
+                      font-weight="bold">ISP</text>
+
+                <text x="450" y="73" text-anchor="middle"
+                      fill="#cbd5e1" font-size="12">WAN Router</text>
+
+                <!-- WAN subnet labels -->
+
+                <g fill="#cbd5e1" font-size="14" text-anchor="middle">
+                    <text x="255" y="115">1.1.1.0/24</text>
+                    <text x="645" y="115">1.1.2.0/24</text>
+                    <text x="255" y="137">ISP: 1.1.1.14</text>
+                    <text x="645" y="137">ISP: 1.1.2.14</text>
+                </g>
+
+                <!-- R1 -->
+
+                <rect x="120" y="190" width="120" height="60"
+                      rx="10" fill="#12344b" stroke="#38bdf8"/>
+
+                <text x="180" y="215" text-anchor="middle"
+                      fill="#38bdf8" font-size="18"
+                      font-weight="bold">R1</text>
+
+                <text x="180" y="237" text-anchor="middle"
+                      fill="#cbd5e1" font-size="12">Cisco 3725</text>
+
+                <!-- R2 -->
+
+                <rect x="660" y="190" width="120" height="60"
+                      rx="10" fill="#12344b" stroke="#38bdf8"/>
+
+                <text x="720" y="215" text-anchor="middle"
+                      fill="#38bdf8" font-size="18"
+                      font-weight="bold">R2</text>
+
+                <text x="720" y="237" text-anchor="middle"
+                      fill="#cbd5e1" font-size="12">Cisco 3725</text>
+
+                <!-- Tunnel information -->
+
+                <rect x="315" y="155" width="270" height="45"
+                      rx="8" fill="#164e63" stroke="#38bdf8"/>
+
+                <text x="450" y="183" text-anchor="middle"
+                      fill="#e0f2fe" font-size="17"
+                      font-weight="bold">GRE over IPsec Tunnel</text>
+
+                <g fill="#7dd3fc" font-size="14" text-anchor="middle">
+                    <text x="450" y="248">172.16.0.0/24</text>
+                    <text x="450" y="270">OSPF Area 0</text>
+                    <text x="290" y="208">.1</text>
+                    <text x="610" y="208">.2</text>
+                </g>
+
+                <!-- LAN labels -->
+
+                <g fill="#cbd5e1" font-size="14">
+                    <text x="195" y="285">192.168.1.0/24</text>
+                    <text x="735" y="285">192.168.2.0/24</text>
+                </g>
+
+                <!-- Switches -->
+
+                <g fill="#1e293b" stroke="#64748b">
+                    <rect x="110" y="330" width="140"
+                          height="50" rx="7"/>
+                    <rect x="650" y="330" width="140"
+                          height="50" rx="7"/>
+                </g>
+
+                <g fill="#e2e8f0" font-size="15" text-anchor="middle">
+                    <text x="180" y="360">Switch 1</text>
+                    <text x="720" y="360">Switch 2</text>
+                </g>
+
+                <!-- Virtual PCs -->
+
+                <g fill="#1e293b" stroke="#94a3b8">
+                    <rect x="140" y="430" width="80"
+                          height="45" rx="5"/>
+                    <rect x="680" y="430" width="80"
+                          height="45" rx="5"/>
+                </g>
+
+                <g fill="#e2e8f0" font-size="14" text-anchor="middle">
+                    <text x="180" y="458">PC1</text>
+                    <text x="720" y="458">PC2</text>
+                    <text x="180" y="498">Site A</text>
+                    <text x="720" y="498">Site B</text>
+                </g>
+
+            </svg>
+
+            <p class="caption">
+                Logical network topology reconstructed from the
+                original GNS3 project and saved router configurations.
+                The dashed cyan line represents the logical
+                IPsec-protected GRE tunnel.
+            </p>
+
+        </div>
+    </section>
+
+    <section>
+        <h2>Technical Implementation</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>GRE Tunneling</h3>
+                <p>
+                    Configured logical tunnel interfaces on
+                    R1 and R2 using the WAN-facing IP addresses
+                    as tunnel sources and destinations.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>IPsec Protection</h3>
+                <p>
+                    Configured an IPsec transform set and
+                    protection profile to provide cryptographic
+                    protection for GRE traffic.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>OSPF Dynamic Routing</h3>
+                <p>
+                    Configured OSPF process 1 within Area 0
+                    to advertise the tunnel network and
+                    respective local area networks.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>WAN Connectivity</h3>
+                <p>
+                    Implemented static default routes toward
+                    the simulated ISP to establish underlying
+                    reachability between VPN endpoints.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>IKE Authentication</h3>
+                <p>
+                    Configured pre-shared key authentication
+                    for the IPsec peers. Authentication secrets
+                    have been excluded from this portfolio.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>MTU and TCP MSS</h3>
+                <p>
+                    Configured a tunnel MTU of 1400 bytes
+                    and TCP MSS of 1360 bytes to help
+                    accommodate encapsulation overhead.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2>IP Addressing Scheme</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>Interface Role</th>
+                        <th>IP Address</th>
+                        <th>Subnet Mask</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>R1</td>
+                        <td>WAN</td>
+                        <td>1.1.1.10</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+                    <tr>
+                        <td>R1</td>
+                        <td>LAN</td>
+                        <td>192.168.1.1</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+                    <tr>
+                        <td>R1</td>
+                        <td>Tunnel0</td>
+                        <td>172.16.0.1</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+                    <tr>
+                        <td>ISP</td>
+                        <td>Site A WAN</td>
+                        <td>1.1.1.14</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+                    <tr>
+                        <td>ISP</td>
+                        <td>Site B WAN</td>
+                        <td>1.1.2.14</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+                    <tr>
+                        <td>R2</td>
+                        <td>WAN</td>
+                        <td>1.1.2.12</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+                    <tr>
+                        <td>R2</td>
+                        <td>LAN</td>
+                        <td>192.168.2.1</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+                    <tr>
+                        <td>R2</td>
+                        <td>Tunnel0</td>
+                        <td>172.16.0.2</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="caption">
+            Addressing extracted from the saved Cisco router
+            configurations. WAN addresses are part of the
+            isolated academic simulation.
+        </p>
+    </section>
+
+    <section>
+        <h2>Cisco IOS Configuration Examples</h2>
+
+        <p>
+            Selected configuration excerpts from the original
+            academic lab. Authentication secrets and unrelated
+            configuration details have been omitted.
+        </p>
+
+        <h3>R1 - GRE Tunnel Configuration</h3>
+
+        <pre><code>interface Tunnel0
+ ip address 172.16.0.1 255.255.255.0
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ tunnel source 1.1.1.10
+ tunnel destination 1.1.2.12
+ tunnel protection ipsec profile protect-gre</code></pre>
+
+        <h3>R2 - GRE Tunnel Configuration</h3>
+
+        <pre><code>interface Tunnel0
+ ip address 172.16.0.2 255.255.255.0
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ tunnel source 1.1.2.12
+ tunnel destination 1.1.1.10
+ tunnel protection ipsec profile protect-gre</code></pre>
+
+        <h3>R1 - OSPF Routing</h3>
+
+        <pre><code>router ospf 1
+ network 172.16.0.0 0.0.0.255 area 0
+ network 192.168.1.0 0.0.0.255 area 0</code></pre>
+
+        <h3>R2 - OSPF Routing</h3>
+
+        <pre><code>router ospf 1
+ network 172.16.0.0 0.0.0.255 area 0
+ network 192.168.2.0 0.0.0.255 area 0</code></pre>
+
+        <h3>Static Default Routes</h3>
+
+        <pre><code>! R1
+ip route 0.0.0.0 0.0.0.0 1.1.1.14
+
+! R2
+ip route 0.0.0.0 0.0.0.0 1.1.2.14</code></pre>
+
+    </section>
+
+    <section>
+        <h2>Network Verification and Troubleshooting</h2>
+
+        <p>
+            The following Cisco IOS commands provide a
+            troubleshooting and verification workflow for
+            validating the network architecture.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Command</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>show ip interface brief</code></td>
+                        <td>Verify interface addressing and status.</td>
+                    </tr>
+                    <tr>
+                        <td><code>show interface tunnel0</code></td>
+                        <td>Inspect GRE tunnel interface status.</td>
+                    </tr>
+                    <tr>
+                        <td><code>show crypto isakmp sa</code></td>
+                        <td>Inspect IKE security associations.</td>
+                    </tr>
+                    <tr>
+                        <td><code>show crypto ipsec sa</code></td>
+                        <td>Inspect IPsec security associations and packet counters.</td>
+                    </tr>
+                    <tr>
+                        <td><code>show ip ospf neighbor</code></td>
+                        <td>Verify OSPF neighbor relationships.</td>
+                    </tr>
+                    <tr>
+                        <td><code>show ip route</code></td>
+                        <td>Inspect static and dynamically learned routes.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ping</code></td>
+                        <td>Test connectivity between network endpoints.</td>
+                    </tr>
+                    <tr>
+                        <td><code>traceroute</code></td>
+                        <td>Investigate network paths and routing issues.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note">
+            <strong>Verification Status:</strong>
+            This portfolio documents the saved project
+            configurations. Live tunnel operation, OSPF
+            adjacency, and end-to-end connectivity have
+            not been independently revalidated for this
+            portfolio publication.
+        </div>
+    </section>
+
+    <section>
+        <h2>Security Considerations</h2>
+
+        <p>
+            The original academic lab utilized legacy Cisco IOS
+            cryptographic configurations, including 3DES and MD5.
+            These algorithms are documented as part of the
+            historical lab environment and are not recommended
+            for modern production deployments.
+        </p>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Original Lab Environment</h3>
+                <ul>
+                    <li>3DES encryption</li>
+                    <li>MD5-based authentication and integrity</li>
+                    <li>Pre-shared key authentication</li>
+                    <li>Legacy Cisco IOS infrastructure</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Modern Security Recommendations</h3>
+                <ul>
+                    <li>AES-GCM encryption</li>
+                    <li>IKEv2 negotiation</li>
+                    <li>Modern key exchange groups</li>
+                    <li>Strong credential management</li>
+                    <li>VPN monitoring and logging</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="note">
+            Modern security recommendations are proposed
+            improvements and were not implemented in the
+            original saved lab.
+        </div>
+    </section>
+
+    <section>
+        <h2>Skills Demonstrated</h2>
+
+        <div>
+            <span class="tag">Cisco IOS Configuration</span>
+            <span class="tag">Network Architecture</span>
+            <span class="tag">GRE Tunneling</span>
+            <span class="tag">IPsec VPNs</span>
+            <span class="tag">IKE Authentication</span>
+            <span class="tag">OSPF Routing</span>
+            <span class="tag">Static Routing</span>
+            <span class="tag">IPv4 Addressing</span>
+            <span class="tag">Subnetting</span>
+            <span class="tag">Network Virtualization</span>
+            <span class="tag">WAN Connectivity</span>
+            <span class="tag">MTU and MSS Configuration</span>
+            <span class="tag">Network Security</span>
+            <span class="tag">Technical Documentation</span>
+        </div>
+    </section>
+
+    <section>
+        <h2>Professional Relevance</h2>
+
+        <p>
+            This project complements my professional experience
+            as a Site Reliability Technical Lead by demonstrating
+            my understanding of network infrastructure, routing,
+            secure connectivity, and structured troubleshooting.
+        </p>
+
+        <p>
+            Understanding the relationship between underlying
+            network connectivity, logical tunnels, security
+            protocols, and dynamic routing is valuable when
+            supporting complex infrastructure environments.
+            These concepts are directly relevant to my continued
+            development in network engineering, infrastructure
+            reliability, cybersecurity, and cloud technologies.
+        </p>
+
+        <a class="button" href="../index.html#projects">
+            Back to Academic Projects
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    Dylan Lightfoot | Professional &amp; Academic Portfolio
+    <br>
+    CYS 484 | GRE over IPsec VPN Lab
+</footer>
+
+</body>
+</html>

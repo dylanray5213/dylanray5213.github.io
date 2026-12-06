@@ -1,0 +1,1156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layer 2 Network Security | Dylan Lightfoot</title>
+
+<style>
+:root {
+    --background: #0b1120;
+    --card: #111827;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #334155;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+nav {
+    padding: 20px 7%;
+    border-bottom: 1px solid var(--border);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    padding: 65px 7%;
+    background: linear-gradient(135deg, #0b1120, #123047);
+    border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.subtitle {
+    color: var(--accent);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero p {
+    max-width: 850px;
+    color: var(--muted);
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 24px;
+}
+
+section {
+    margin-bottom: 45px;
+}
+
+h2 {
+    border-left: 4px solid var(--accent);
+    padding-left: 15px;
+}
+
+h3 {
+    color: var(--accent);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.metric {
+    font-size: 36px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    margin: 4px;
+    color: var(--accent);
+    font-size: 13px;
+}
+
+pre {
+    background: #060b14;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-x: auto;
+    color: #86efac;
+    font-size: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--accent);
+    background: #0f172a;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.topology {
+    overflow-x: auto;
+}
+
+.topology svg {
+    display: block;
+    width: 100%;
+    min-width: 560px;
+}
+
+.caption {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.button {
+    display: inline-block;
+    background: #036b91;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 6px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="../index.html">
+        &larr; DL | Return to Portfolio
+    </a>
+</nav>
+
+<header class="hero">
+
+    <div class="subtitle">
+        NETWORK SECURITY | ACADEMIC PROJECT
+    </div>
+
+    <h1>Layer 2 Network Security</h1>
+
+    <p>
+        A Cisco network security lab developed in GNS3
+        focusing on Layer 2 infrastructure hardening,
+        DHCP snooping, port security, VLAN segmentation,
+        Spanning Tree protection, and network connectivity.
+    </p>
+
+    <span class="tag">Cisco IOS</span>
+    <span class="tag">GNS3</span>
+    <span class="tag">DHCP Snooping</span>
+    <span class="tag">Port Security</span>
+    <span class="tag">VLANs</span>
+    <span class="tag">Network Hardening</span>
+
+</header>
+
+<main>
+
+<section>
+
+    <h2>Project Overview</h2>
+
+    <div class="card">
+
+        <p>
+            This project was completed as part of my
+            CYS-484 coursework. The objective was to
+            explore security controls at the data link
+            layer and implement defensive configurations
+            within a simulated Cisco network environment.
+        </p>
+
+        <p>
+            The network consists of a Cisco router,
+            a Layer 2 switch, two virtual endpoints,
+            and an upstream network connection.
+            Security configurations were applied to
+            endpoint-facing switch interfaces, while
+            unused interfaces were isolated and
+            administratively disabled.
+        </p>
+
+        <p>
+            The project demonstrates the relationship
+            between network availability, secure
+            infrastructure design, and proactive
+            security configuration.
+        </p>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="metric">5</div>
+            <div class="metric-label">
+                Network Devices
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="metric">13</div>
+            <div class="metric-label">
+                Unused Ports Disabled
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="metric">2</div>
+            <div class="metric-label">
+                VLAN Assignments
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="metric">2</div>
+            <div class="metric-label">
+                Secured Endpoint Ports
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Network Topology</h2>
+
+    <div class="card topology">
+
+        <svg viewBox="0 0 900 650"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Cloud1 connected to R1, R1 connected to SW1, and SW1 connected to PC1 and PC2">
+
+            <rect x="10" y="10" width="880" height="630"
+                  rx="12" fill="#080f1c"
+                  stroke="#334155"/>
+
+            <text x="450" y="40"
+                  fill="#38bdf8" font-size="18"
+                  font-weight="bold" text-anchor="middle">
+                LAYER 2 NETWORK SECURITY LAB
+            </text>
+
+            <!-- Network connections -->
+
+            <g stroke="#38bdf8" stroke-width="3"
+               fill="none">
+
+                <path d="M450 130 V190"/>
+                <path d="M450 280 V350"/>
+                <path d="M390 440 V480 H230 V530"/>
+                <path d="M510 440 V480 H670 V530"/>
+
+            </g>
+
+            <!-- Upstream cloud -->
+
+            <rect x="340" y="65" width="220" height="65"
+                  rx="25" fill="#334155"
+                  stroke="#94a3b8"/>
+
+            <text x="450" y="92" fill="white"
+                  font-size="17" text-anchor="middle">
+                Cloud1
+            </text>
+
+            <text x="450" y="114" fill="#cbd5e1"
+                  font-size="13" text-anchor="middle">
+                Upstream Network
+            </text>
+
+            <text x="465" y="148" fill="#94a3b8"
+                  font-size="12">virbr0</text>
+
+            <text x="465" y="179" fill="#94a3b8"
+                  font-size="12">Fa0/0 - DHCP</text>
+
+            <!-- Router -->
+
+            <rect x="320" y="190" width="260" height="90"
+                  rx="10" fill="#172554"
+                  stroke="#60a5fa"/>
+
+            <g stroke="#bfdbfe" stroke-width="2.5"
+               fill="none">
+
+                <path d="M425 205 H475 L467 197
+                         M475 205 L467 213"/>
+
+                <path d="M475 223 H425 L433 215
+                         M425 223 L433 231"/>
+
+            </g>
+
+            <text x="450" y="250" fill="white"
+                  font-size="17" text-anchor="middle">
+                R1 - Cisco 2691
+            </text>
+
+            <text x="450" y="269" fill="#bfdbfe"
+                  font-size="13" text-anchor="middle">
+                DHCP Server | NAT/PAT
+            </text>
+
+            <text x="465" y="300" fill="#cbd5e1"
+                  font-size="12">
+                Fa0/1 - 192.168.1.1/24
+            </text>
+
+            <text x="435" y="337" fill="#86efac"
+                  font-size="12" text-anchor="end">
+                E0/0 - Trusted DHCP Uplink
+            </text>
+
+            <!-- Switch -->
+
+            <rect x="280" y="350" width="340" height="90"
+                  rx="10" fill="#164e63"
+                  stroke="#22d3ee"/>
+
+            <g fill="#67e8f9">
+
+                <rect x="345" y="366" width="18" height="12"/>
+                <rect x="372" y="366" width="18" height="12"/>
+                <rect x="399" y="366" width="18" height="12"/>
+                <rect x="426" y="366" width="18" height="12"/>
+                <rect x="453" y="366" width="18" height="12"/>
+                <rect x="480" y="366" width="18" height="12"/>
+                <rect x="507" y="366" width="18" height="12"/>
+                <rect x="534" y="366" width="18" height="12"/>
+
+            </g>
+
+            <text x="450" y="405" fill="white"
+                  font-size="17" text-anchor="middle">
+                SW1 - Layer 2 Switch
+            </text>
+
+            <text x="450" y="425" fill="#a5f3fc"
+                  font-size="13" text-anchor="middle">
+                DHCP Snooping | Port Security | PVST
+            </text>
+
+            <!-- Unused interfaces -->
+
+            <rect x="650" y="350" width="215" height="90"
+                  rx="8" fill="#450a0a"
+                  stroke="#f87171"/>
+
+            <path d="M620 395 H650"
+                  stroke="#f87171"
+                  stroke-width="2"
+                  stroke-dasharray="5 5"/>
+
+            <text x="757" y="378" fill="#fca5a5"
+                  font-size="14" text-anchor="middle">
+                VLAN 999
+            </text>
+
+            <text x="757" y="400" fill="white"
+                  font-size="13" text-anchor="middle">
+                13 Unused Ports
+            </text>
+
+            <text x="757" y="420" fill="#fca5a5"
+                  font-size="12" text-anchor="middle">
+                Administratively Down
+            </text>
+
+            <!-- Access port labels -->
+
+            <text x="305" y="470" fill="#cbd5e1"
+                  font-size="12" text-anchor="middle">
+                E0/1
+            </text>
+
+            <text x="595" y="470" fill="#cbd5e1"
+                  font-size="12" text-anchor="middle">
+                E0/2
+            </text>
+
+            <text x="230" y="515" fill="#86efac"
+                  font-size="12" text-anchor="middle">
+                VLAN 10 | Secured
+            </text>
+
+            <text x="670" y="515" fill="#86efac"
+                  font-size="12" text-anchor="middle">
+                VLAN 10 | Secured
+            </text>
+
+            <!-- PC1 -->
+
+            <rect x="120" y="530" width="220" height="90"
+                  rx="10" fill="#1e293b"
+                  stroke="#64748b"/>
+
+            <rect x="208" y="540" width="44" height="25"
+                  rx="3" fill="none" stroke="#e2e8f0"
+                  stroke-width="2"/>
+
+            <path d="M230 565 V572 M215 572 H245"
+                  stroke="#e2e8f0" stroke-width="2"/>
+
+            <text x="230" y="593" fill="white"
+                  font-size="16" text-anchor="middle">
+                PC1
+            </text>
+
+            <text x="230" y="610" fill="#94a3b8"
+                  font-size="12" text-anchor="middle">
+                DHCP Client
+            </text>
+
+            <!-- PC2 -->
+
+            <rect x="560" y="530" width="220" height="90"
+                  rx="10" fill="#1e293b"
+                  stroke="#64748b"/>
+
+            <rect x="648" y="540" width="44" height="25"
+                  rx="3" fill="none" stroke="#e2e8f0"
+                  stroke-width="2"/>
+
+            <path d="M670 565 V572 M655 572 H685"
+                  stroke="#e2e8f0" stroke-width="2"/>
+
+            <text x="670" y="593" fill="white"
+                  font-size="16" text-anchor="middle">
+                PC2
+            </text>
+
+            <text x="670" y="610" fill="#94a3b8"
+                  font-size="12" text-anchor="middle">
+                DHCP Client
+            </text>
+
+        </svg>
+
+        <p class="caption">
+            Figure 1. Network topology reconstructed
+            from the original GNS3 project, including
+            device connections, interface assignments,
+            and configured security controls.
+        </p>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Network Addressing and VLAN Assignments</h2>
+
+    <div class="card table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Device</th>
+                    <th>Interface</th>
+                    <th>Address / VLAN</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>R1</td>
+                    <td>FastEthernet0/0</td>
+                    <td>DHCP</td>
+                    <td>Upstream / NAT Outside</td>
+                </tr>
+
+                <tr>
+                    <td>R1</td>
+                    <td>FastEthernet0/1</td>
+                    <td>192.168.1.1/24</td>
+                    <td>Default Gateway / NAT Inside</td>
+                </tr>
+
+                <tr>
+                    <td>SW1</td>
+                    <td>Ethernet0/0</td>
+                    <td>VLAN 10</td>
+                    <td>Trusted DHCP Uplink</td>
+                </tr>
+
+                <tr>
+                    <td>SW1</td>
+                    <td>Ethernet0/1</td>
+                    <td>VLAN 10</td>
+                    <td>Secured PC1 Access Port</td>
+                </tr>
+
+                <tr>
+                    <td>SW1</td>
+                    <td>Ethernet0/2</td>
+                    <td>VLAN 10</td>
+                    <td>Secured PC2 Access Port</td>
+                </tr>
+
+                <tr>
+                    <td>SW1</td>
+                    <td>Remaining 13 Ethernet Ports</td>
+                    <td>VLAN 999</td>
+                    <td>Disabled / Parking Lot</td>
+                </tr>
+
+                <tr>
+                    <td>PC1</td>
+                    <td>Ethernet0</td>
+                    <td>DHCP</td>
+                    <td>Endpoint</td>
+                </tr>
+
+                <tr>
+                    <td>PC2</td>
+                    <td>Ethernet0</td>
+                    <td>DHCP</td>
+                    <td>Endpoint</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Security Controls Implemented</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>DHCP Snooping</h3>
+
+            <p>
+                DHCP snooping was enabled globally
+                and on VLAN 10 to help prevent
+                unauthorized DHCP servers from
+                distributing network configurations
+                to connected endpoints.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Sticky MAC Port Security</h3>
+
+            <p>
+                Port security and sticky MAC learning
+                were configured on both endpoint-facing
+                interfaces to restrict unauthorized
+                device connections.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>BPDU Guard</h3>
+
+            <p>
+                BPDU Guard was enabled on endpoint
+                interfaces to protect the switching
+                infrastructure against unexpected
+                Spanning Tree BPDUs.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Parking Lot VLAN</h3>
+
+            <p>
+                All 13 unused Ethernet interfaces
+                were assigned to VLAN 999 and
+                administratively disabled to reduce
+                the available network attack surface.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Spanning Tree PortFast</h3>
+
+            <p>
+                PortFast was configured on endpoint
+                interfaces to allow connected hosts
+                to transition into the forwarding
+                state more quickly.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Errdisable Recovery</h3>
+
+            <p>
+                Automatic recovery was configured
+                for BPDU Guard and port security
+                violations with a 60-second
+                recovery interval.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Original Cisco Switch Configurations</h2>
+
+    <div class="card">
+
+        <h3>DHCP Snooping Configuration</h3>
+
+        <p>
+            DHCP snooping was enabled for VLAN 10.
+            DHCP Option 82 insertion was disabled
+            in the saved configuration.
+        </p>
+
+<pre>ip dhcp snooping vlan 10
+no ip dhcp snooping information option
+ip dhcp snooping</pre>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Trusted DHCP Uplink</h3>
+
+        <p>
+            Ethernet0/0 was designated as the trusted
+            interface because it connects directly
+            to the authorized DHCP server on R1.
+        </p>
+
+<pre>interface Ethernet0/0
+ description UPLINK_TO_R1
+ switchport access vlan 10
+ switchport mode access
+ duplex auto
+ ip dhcp snooping trust</pre>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Endpoint Port Security - PC1</h3>
+
+        <p>
+            The saved configuration includes sticky
+            MAC addressing, PortFast, and BPDU Guard
+            on the interface connected to PC1.
+        </p>
+
+<pre>interface Ethernet0/1
+ description END_USER_PORT
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 0050.7966.6800
+ duplex auto
+ spanning-tree portfast
+ spanning-tree bpduguard enable</pre>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Endpoint Port Security - PC2</h3>
+
+<pre>interface Ethernet0/2
+ description END_USER_PORT
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 0050.7966.6801
+ duplex auto
+ spanning-tree portfast
+ spanning-tree bpduguard enable</pre>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Unused Interface Hardening</h3>
+
+        <p>
+            The following configuration was applied
+            to unused switch interfaces to isolate
+            them from the active endpoint VLAN and
+            prevent unauthorized physical access.
+        </p>
+
+<pre>interface Ethernet0/3
+ description UNUSED_PARKING_LOT
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ duplex auto</pre>
+
+        <p>
+            This configuration pattern was applied
+            to all 13 unused Ethernet interfaces,
+            including Ethernet0/3 and the interfaces
+            in slots 1, 2, and 3.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Spanning Tree and Errdisable Recovery</h3>
+
+<pre>spanning-tree mode pvst
+spanning-tree extend system-id
+!
+errdisable recovery cause bpduguard
+errdisable recovery cause psecure-violation
+errdisable recovery interval 60</pre>
+
+        <p>
+            In a production environment, automatic
+            recovery should be evaluated against
+            organizational security policies because
+            a persistent violation may cause an
+            interface to repeatedly shut down and recover.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Additional Switch Hardening</h3>
+
+        <p>
+            The original switch configuration also
+            disables the HTTP server, Cisco Discovery
+            Protocol, and the default VLAN 1 interface.
+        </p>
+
+<pre>interface Vlan1
+ no ip address
+ shutdown
+!
+no ip http server
+no cdp run</pre>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Router Configuration</h2>
+
+    <div class="card">
+
+        <h3>DHCP Server</h3>
+
+        <p>
+            R1 was configured to distribute IPv4
+            addresses, a default gateway, and DNS
+            information to endpoints on the
+            192.168.1.0/24 network.
+        </p>
+
+<pre>ip dhcp excluded-address 192.168.1.1 192.168.1.10
+!
+ip dhcp pool 192.168.1.0/24
+ network 192.168.1.0 255.255.255.0
+ dns-server 8.8.8.8
+ default-router 192.168.1.1</pre>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <tr>
+                    <th>DHCP Parameter</th>
+                    <th>Configuration</th>
+                </tr>
+
+                <tr>
+                    <td>Network</td>
+                    <td>192.168.1.0/24</td>
+                </tr>
+
+                <tr>
+                    <td>Default Gateway</td>
+                    <td>192.168.1.1</td>
+                </tr>
+
+                <tr>
+                    <td>Available DHCP Range</td>
+                    <td>192.168.1.11 - 192.168.1.254</td>
+                </tr>
+
+                <tr>
+                    <td>Excluded Addresses</td>
+                    <td>192.168.1.1 - 192.168.1.10</td>
+                </tr>
+
+                <tr>
+                    <td>DNS Server</td>
+                    <td>8.8.8.8</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Router Interface Configuration</h3>
+
+<pre>interface FastEthernet0/0
+ ip address dhcp
+ ip nat outside
+ ip virtual-reassembly
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ ip address 192.168.1.1 255.255.255.0
+ ip nat inside
+ ip virtual-reassembly
+ duplex auto
+ speed auto</pre>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Network Address Translation (NAT/PAT)</h3>
+
+        <p>
+            NAT overload was configured to allow
+            internal endpoints to share the upstream
+            IPv4 address assigned to the router.
+        </p>
+
+<pre>ip nat inside source list 1 interface FastEthernet0/0 overload
+!
+access-list 1 permit 192.168.1.0 0.0.0.255</pre>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Endpoint Configuration</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>PC1</h3>
+
+<pre>set pcname PC1
+dhcp</pre>
+
+        </div>
+
+        <div class="card">
+
+            <h3>PC2</h3>
+
+<pre>set pcname PC2
+dhcp</pre>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Testing and Validation</h2>
+
+    <div class="card">
+
+        <p>
+            The following commands represent the
+            verification procedures that can be used
+            to evaluate the configured security
+            controls and network connectivity.
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Verification Command</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td><code>show ip dhcp snooping</code></td>
+                        <td>Verify DHCP snooping configuration</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show ip dhcp snooping binding</code></td>
+                        <td>Inspect DHCP binding entries</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show port-security</code></td>
+                        <td>Verify port security status</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show port-security address</code></td>
+                        <td>Inspect secured MAC addresses</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show vlan brief</code></td>
+                        <td>Verify VLAN assignments</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show spanning-tree</code></td>
+                        <td>Inspect Spanning Tree operation</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show errdisable recovery</code></td>
+                        <td>Verify recovery configuration</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show ip dhcp binding</code></td>
+                        <td>Inspect router DHCP leases</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show ip nat translations</code></td>
+                        <td>Inspect NAT translations</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>ping 192.168.1.1</code></td>
+                        <td>Test endpoint-to-gateway connectivity</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <h3>Archive Recovery Status</h3>
+
+        <p>
+            The original network topology, Cisco
+            router and switch startup configurations,
+            and both virtual endpoint configurations
+            were recovered from the saved GNS3
+            portable project.
+        </p>
+
+        <p>
+            The saved configurations confirm that
+            the documented security controls were
+            configured. Live operational results
+            have not been independently revalidated
+            because the original lab depends on
+            compatible Cisco appliance images.
+        </p>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Technical Skills Demonstrated</h2>
+
+    <div class="card">
+
+        <span class="tag">Cisco IOS</span>
+        <span class="tag">Layer 2 Switching</span>
+        <span class="tag">Network Security</span>
+        <span class="tag">DHCP Snooping</span>
+        <span class="tag">Sticky MAC Addressing</span>
+        <span class="tag">Port Security</span>
+        <span class="tag">VLAN Segmentation</span>
+        <span class="tag">BPDU Guard</span>
+        <span class="tag">PortFast</span>
+        <span class="tag">PVST</span>
+        <span class="tag">Errdisable Recovery</span>
+        <span class="tag">DHCP Server Configuration</span>
+        <span class="tag">NAT/PAT</span>
+        <span class="tag">IPv4 Subnetting</span>
+        <span class="tag">Access Control Lists</span>
+        <span class="tag">Infrastructure Hardening</span>
+        <span class="tag">Network Troubleshooting</span>
+        <span class="tag">GNS3</span>
+        <span class="tag">Technical Documentation</span>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Project Reflection</h2>
+
+    <div class="card">
+
+        <p>
+            This project helped reinforce the
+            importance of implementing security
+            controls throughout network infrastructure
+            rather than relying exclusively on
+            perimeter security appliances.
+        </p>
+
+        <p>
+            Understanding how DHCP snooping, port
+            security, VLAN segmentation, and Spanning
+            Tree protection work together is directly
+            relevant to my professional experience
+            supporting large-scale infrastructure
+            as a Site Reliability Technical Lead.
+        </p>
+
+        <p>
+            In production environments, network
+            misconfigurations and unauthorized
+            connections can affect both security
+            and availability. Applying consistent
+            interface configurations, documenting
+            network changes, and understanding
+            recovery mechanisms are important
+            components of maintaining reliable
+            infrastructure.
+        </p>
+
+        <p>
+            This project represents the connection
+            between my academic cybersecurity
+            education and my continued professional
+            development in networking, infrastructure
+            reliability, and technical leadership.
+        </p>
+
+    </div>
+
+</section>
+
+<a class="button" href="../index.html#projects">
+    &larr; Return to All Projects
+</a>
+
+</main>
+
+<footer>
+    Dylan Lightfoot | Professional &amp; Academic Portfolio
+</footer>
+
+</body>
+</html>

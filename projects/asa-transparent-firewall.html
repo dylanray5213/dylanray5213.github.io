@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cisco ASA Transparent Firewall | Dylan Lightfoot</title>
+
+<style>
+:root {
+    --background: #0b1120;
+    --card: #111827;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #334155;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+nav {
+    padding: 20px 7%;
+    border-bottom: 1px solid var(--border);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    padding: 65px 7%;
+    background: linear-gradient(135deg, #0b1120, #123047);
+    border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.subtitle {
+    color: var(--accent);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero p {
+    max-width: 850px;
+    color: var(--muted);
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 24px;
+}
+
+section {
+    margin-bottom: 45px;
+}
+
+h2 {
+    border-left: 4px solid var(--accent);
+    padding-left: 15px;
+}
+
+h3 {
+    color: var(--accent);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    margin: 4px;
+    color: var(--accent);
+    font-size: 13px;
+}
+
+pre {
+    background: #060b14;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-x: auto;
+    color: #86efac;
+    font-size: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--accent);
+    background: #0f172a;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.topology {
+    overflow-x: auto;
+}
+
+.topology svg {
+    display: block;
+    width: 100%;
+    min-width: 680px;
+}
+
+.caption {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.button {
+    display: inline-block;
+    background: #036b91;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 6px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="../index.html">
+        &larr; DL | Return to Portfolio
+    </a>
+</nav>
+
+<header class="hero">
+    <div class="subtitle">
+        NETWORK SECURITY | ACADEMIC PROJECT
+    </div>
+
+    <h1>Cisco ASA Transparent Firewall</h1>
+
+    <p>
+        A GNS3 network security lab exploring transparent
+        firewall architecture, Layer 2 switching, IP
+        connectivity, and network security implementation.
+    </p>
+
+    <span class="tag">Cisco ASA</span>
+    <span class="tag">GNS3</span>
+    <span class="tag">Network Security</span>
+    <span class="tag">Layer 2 Switching</span>
+    <span class="tag">Cisco IOS</span>
+</header>
+
+<main>
+
+<section>
+    <h2>Project Overview</h2>
+
+    <div class="card">
+        <p>
+            This project was developed as part of my
+            CYS-484 coursework. The lab explores the use
+            of a Cisco Adaptive Security Virtual Appliance
+            (ASAv) positioned between a Layer 2 switch
+            and a router.
+        </p>
+
+        <p>
+            The objective was to study how transparent
+            firewalls can be introduced into an existing
+            network without requiring endpoints to move
+            to separate IP subnets.
+        </p>
+
+        <p>
+            This project complements my professional
+            experience in infrastructure reliability,
+            networking, and technical troubleshooting.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2>Network Topology</h2>
+
+    <div class="card topology">
+
+        <svg viewBox="0 0 1000 290"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="PC1 connected to SW1, then Cisco ASAv, then R1">
+
+            <rect x="10" y="10" width="980" height="270"
+                  rx="12" fill="#080f1c"
+                  stroke="#334155"/>
+
+            <text x="500" y="38" fill="#38bdf8"
+                  font-size="17" text-anchor="middle"
+                  font-weight="bold">
+                TRANSPARENT FIREWALL LAB
+            </text>
+
+            <!-- Network connections -->
+
+            <g stroke="#38bdf8" stroke-width="3">
+                <line x1="210" y1="130" x2="280" y2="130"/>
+                <line x1="440" y1="130" x2="510" y2="130"/>
+                <line x1="690" y1="130" x2="760" y2="130"/>
+            </g>
+
+            <!-- PC -->
+
+            <rect x="30" y="80" width="180" height="100"
+                  rx="10" fill="#1e293b" stroke="#64748b"/>
+
+            <rect x="95" y="93" width="50" height="30"
+                  rx="3" fill="none" stroke="#e2e8f0"
+                  stroke-width="2"/>
+
+            <path d="M120 123 V130 M105 130 H135"
+                  stroke="#e2e8f0" stroke-width="2"/>
+
+            <text x="120" y="151" fill="white"
+                  font-size="16" text-anchor="middle">
+                PC1
+            </text>
+
+            <text x="120" y="168" fill="#94a3b8"
+                  font-size="12" text-anchor="middle">
+                Virtual PC
+            </text>
+
+            <!-- Switch -->
+
+            <rect x="280" y="80" width="160" height="100"
+                  rx="10" fill="#164e63" stroke="#22d3ee"/>
+
+            <g fill="#67e8f9">
+                <rect x="300" y="103" width="12" height="10"/>
+                <rect x="318" y="103" width="12" height="10"/>
+                <rect x="336" y="103" width="12" height="10"/>
+                <rect x="354" y="103" width="12" height="10"/>
+                <rect x="372" y="103" width="12" height="10"/>
+                <rect x="390" y="103" width="12" height="10"/>
+                <rect x="408" y="103" width="12" height="10"/>
+            </g>
+
+            <text x="360" y="151" fill="white"
+                  font-size="16" text-anchor="middle">
+                SW1
+            </text>
+
+            <text x="360" y="168" fill="#a5f3fc"
+                  font-size="12" text-anchor="middle">
+                Layer 2 Switch
+            </text>
+
+            <!-- Firewall -->
+
+            <rect x="510" y="80" width="180" height="100"
+                  rx="10" fill="#450a0a" stroke="#f87171"/>
+
+            <g stroke="#fca5a5" stroke-width="2"
+               fill="none">
+                <rect x="575" y="93" width="50" height="36"/>
+                <path d="M575 105 H625 M575 117 H625
+                         M600 93 V105 M588 105 V117
+                         M612 105 V117 M600 117 V129"/>
+            </g>
+
+            <text x="600" y="151" fill="white"
+                  font-size="16" text-anchor="middle">
+                Cisco ASAv
+            </text>
+
+            <text x="600" y="168" fill="#fca5a5"
+                  font-size="12" text-anchor="middle">
+                Version 9.6.2
+            </text>
+
+            <!-- Router -->
+
+            <rect x="760" y="80" width="210" height="100"
+                  rx="10" fill="#172554" stroke="#60a5fa"/>
+
+            <g stroke="#bfdbfe" stroke-width="2.5"
+               fill="none">
+                <path d="M840 103 H890 L882 95
+                         M890 103 L882 111"/>
+                <path d="M890 122 H840 L848 114
+                         M840 122 L848 130"/>
+            </g>
+
+            <text x="865" y="151" fill="white"
+                  font-size="16" text-anchor="middle">
+                R1
+            </text>
+
+            <text x="865" y="168" fill="#bfdbfe"
+                  font-size="12" text-anchor="middle">
+                Layer 3 Router
+            </text>
+
+            <!-- Interface labels -->
+
+            <g fill="#cbd5e1" font-size="10"
+               text-anchor="middle">
+                <text x="245" y="116">e0</text>
+                <text x="245" y="147">e0/1</text>
+                <text x="475" y="116">e0/0</text>
+                <text x="475" y="147">Gi0/2</text>
+                <text x="725" y="116">Gi0/1</text>
+                <text x="725" y="147">e0/0</text>
+            </g>
+
+            <!-- IP addressing -->
+
+            <g fill="#94a3b8" font-size="13"
+               text-anchor="middle">
+                <text x="120" y="205">10.251.1.10/24</text>
+                <text x="600" y="205">Inline firewall</text>
+                <text x="865" y="205">10.251.1.254/24</text>
+            </g>
+
+            <rect x="280" y="232" width="440" height="30"
+                  rx="6" fill="#111827" stroke="#334155"/>
+
+            <text x="500" y="252" fill="#38bdf8"
+                  font-size="14" text-anchor="middle">
+                Network: 10.251.1.0/24
+            </text>
+
+        </svg>
+
+        <p class="caption">
+            Figure 1. Network topology reconstructed from
+            the original GNS3 project file, including
+            the original device connections and interfaces.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2>Network Addressing</h2>
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Device</th>
+                    <th>Interface</th>
+                    <th>IP Address</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>PC1</td>
+                    <td>Ethernet0</td>
+                    <td>10.251.1.10/24</td>
+                    <td>Endpoint</td>
+                </tr>
+                <tr>
+                    <td>SW1</td>
+                    <td>Ethernet0/0, Ethernet0/1</td>
+                    <td>Not assigned</td>
+                    <td>Layer 2 switching</td>
+                </tr>
+                <tr>
+                    <td>Cisco ASAv</td>
+                    <td>Gi0/1, Gi0/2</td>
+                    <td>Not verified</td>
+                    <td>Inline firewall</td>
+                </tr>
+                <tr>
+                    <td>R1</td>
+                    <td>Ethernet0/0</td>
+                    <td>10.251.1.254/24</td>
+                    <td>Default gateway</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2>Transparent Firewall Architecture</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Layer 2 Operation</h3>
+            <p>
+                A transparent firewall forwards traffic
+                between bridged interfaces while applying
+                security policies. This allows it to operate
+                inline without introducing a routed hop
+                between the connected network segments.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Network Security</h3>
+            <p>
+                Firewall policies can control permitted
+                traffic between network segments, helping
+                protect infrastructure while maintaining
+                the existing network addressing scheme.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Infrastructure Integration</h3>
+            <p>
+                Transparent deployment can reduce the
+                need for endpoint readdressing and routing
+                changes when introducing security controls
+                into an existing network.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>Original Configuration Excerpts</h2>
+
+    <div class="card">
+        <h3>R1 — Router Configuration</h3>
+        <p>
+            The router provides the default gateway
+            for the lab network.
+        </p>
+
+<pre>hostname R1
+!
+ip cef
+!
+interface Ethernet0/0
+ ip address 10.251.1.254 255.255.255.0
+!</pre>
+    </div>
+
+    <div class="card">
+        <h3>SW1 — Switch Configuration</h3>
+        <p>
+            The saved switch configuration includes
+            Per-VLAN Spanning Tree and the Ethernet
+            interfaces used by the lab topology.
+        </p>
+
+<pre>hostname SW1
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface Ethernet0/0
+ duplex auto
+!
+interface Ethernet0/1
+ duplex auto
+!</pre>
+    </div>
+
+    <div class="card">
+        <h3>PC1 — Endpoint Configuration</h3>
+        <p>
+            The virtual endpoint is configured with
+            a static IPv4 address and default gateway.
+        </p>
+
+<pre>set pcname PC1
+ip 10.251.1.10 10.251.1.254 24</pre>
+    </div>
+</section>
+
+<section>
+    <h2>Testing and Validation</h2>
+
+    <div class="card">
+        <p>
+            The following procedures represent the
+            validation steps for this network design.
+        </p>
+
+        <ul>
+            <li>Verify endpoint IP addressing and gateway configuration.</li>
+            <li>Verify switch and router interface status.</li>
+            <li>Confirm the ASA firewall operating mode.</li>
+            <li>Inspect bridge-group and firewall interface configuration.</li>
+            <li>Test connectivity between PC1 and R1.</li>
+            <li>Verify permitted and denied traffic against firewall policies.</li>
+        </ul>
+
+        <h3>Archive Recovery Status</h3>
+
+        <p>
+            The original topology, router configuration,
+            switch configuration, and endpoint configuration
+            were recovered from the saved GNS3 portable project.
+        </p>
+
+        <p>
+            Live validation requires compatible licensed
+            Cisco appliance images. The ASA configuration
+            and original connectivity test results have
+            not been independently recovered or revalidated.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2>Technical Skills</h2>
+
+    <div class="card">
+        <span class="tag">Network Topology Design</span>
+        <span class="tag">Cisco IOS</span>
+        <span class="tag">Cisco ASAv Architecture</span>
+        <span class="tag">IPv4 Addressing</span>
+        <span class="tag">Subnetting</span>
+        <span class="tag">Layer 2 Switching</span>
+        <span class="tag">Spanning Tree Protocol</span>
+        <span class="tag">Network Virtualization</span>
+        <span class="tag">Network Security</span>
+        <span class="tag">Technical Documentation</span>
+        <span class="tag">GNS3</span>
+    </div>
+</section>
+
+<section>
+    <h2>Project Reflection</h2>
+
+    <div class="card">
+        <p>
+            This lab connects networking fundamentals
+            with practical network security architecture.
+            Understanding how security appliances integrate
+            with switches, routers, and endpoints is
+            particularly relevant to infrastructure
+            reliability and data center operations.
+        </p>
+
+        <p>
+            Documenting the original topology and device
+            configurations also demonstrates the importance
+            of maintaining accurate technical documentation
+            for troubleshooting, infrastructure recovery,
+            and continued professional development.
+        </p>
+    </div>
+</section>
+
+<a class="button" href="../index.html#projects">
+    &larr; Return to All Projects
+</a>
+
+</main>
+
+<footer>
+    Dylan Lightfoot | Professional &amp; Academic Portfolio
+</footer>
+
+</body>
+</html>

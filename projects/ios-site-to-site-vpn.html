@@ -1,0 +1,1155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisco IOS Site-to-Site VPN | Dylan Lightfoot</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b111c;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        nav {
+            background: #0b111c;
+            border-bottom: 1px solid #334155;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            padding: 75px 8%;
+            background: linear-gradient(120deg, #0b111c, #10283b);
+            border-bottom: 1px solid #334155;
+        }
+
+        .eyebrow {
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        h2 {
+            border-left: 4px solid #0284c7;
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            color: #38bdf8;
+            margin-top: 0;
+        }
+
+        p {
+            color: #cbd5e1;
+        }
+
+        .hero p {
+            max-width: 850px;
+            font-size: 18px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 25px;
+        }
+
+        section {
+            padding: 35px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 4px;
+            background: #10283b;
+            border: 1px solid #245475;
+            border-radius: 6px;
+            color: #38bdf8;
+            font-size: 13px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #087ba5;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .button:hover {
+            background: #0369a1;
+        }
+
+        .topology {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        svg {
+            width: 100%;
+            min-width: 650px;
+            height: auto;
+        }
+
+        .caption {
+            font-size: 14px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            color: #38bdf8;
+            background: #111827;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        pre {
+            background: #080d16;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            color: #7dd3fc;
+            font-size: 14px;
+        }
+
+        .note {
+            background: #111827;
+            border-left: 4px solid #38bdf8;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 45px 6%;
+            }
+
+            nav {
+                padding: 15px;
+            }
+
+            main {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="../index.html">DL | Portfolio</a>
+    <a href="../index.html#projects">Back to Projects</a>
+</nav>
+
+<header class="hero">
+
+    <div class="eyebrow">
+        Academic Project | Network Security
+    </div>
+
+    <h1>Cisco IOS Site-to-Site IPsec VPN</h1>
+
+    <h3>Policy-Based VPN Architecture and Secure WAN Connectivity</h3>
+
+    <p>
+        A Cisco GNS3 network security lab demonstrating
+        policy-based IPsec VPN configuration, cryptographic
+        protection, access control lists, DHCP services,
+        and secure communication between remote networks.
+    </p>
+
+    <div>
+        <span class="tag">GNS3</span>
+        <span class="tag">Cisco IOS 15.4</span>
+        <span class="tag">IPsec</span>
+        <span class="tag">IKEv1</span>
+        <span class="tag">AES</span>
+        <span class="tag">Crypto Maps</span>
+        <span class="tag">DHCP</span>
+        <span class="tag">ACLs</span>
+    </div>
+
+    <a class="button" href="#topology">
+        Explore Network Topology
+    </a>
+
+</header>
+
+<main>
+
+    <section>
+        <h2>Project Overview</h2>
+
+        <p>
+            This project was developed as part of my CYS 484
+            academic coursework. The lab focused on configuring
+            a site-to-site IPsec VPN between two separate
+            local area networks connected through a simulated
+            Internet router.
+        </p>
+
+        <p>
+            Unlike GRE over IPsec, this implementation uses
+            policy-based encryption through Cisco IOS crypto
+            maps. Extended access control lists identify
+            traffic requiring encryption, while IPsec provides
+            confidentiality and integrity protection between
+            the VPN endpoints.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Environment</h3>
+                <p>
+                    GNS3 virtual networking environment
+                    consisting of three routers, two Ethernet
+                    switches, and two virtual PCs.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Primary Objective</h3>
+                <p>
+                    Configure secure communication between
+                    two remote LANs using policy-based
+                    IPsec VPN technology.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Project Category</h3>
+                <p>
+                    Enterprise networking, cybersecurity,
+                    WAN infrastructure, and secure
+                    network communications.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="topology">
+
+        <h2>Network Topology</h2>
+
+        <div class="topology">
+
+            <svg viewBox="0 0 900 530"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Two local networks connected through a policy-based IPsec VPN across a simulated Internet router">
+
+                <!-- Physical network connections -->
+
+                <g stroke="#94a3b8"
+                   stroke-width="3"
+                   fill="none">
+
+                    <path d="M380 85 L180 190"/>
+                    <path d="M520 85 L720 190"/>
+                    <path d="M180 250 V340"/>
+                    <path d="M720 250 V340"/>
+                    <path d="M180 390 V445"/>
+                    <path d="M720 390 V445"/>
+
+                </g>
+
+                <!-- Logical VPN connection -->
+
+                <path d="M240 220 H660"
+                      stroke="#38bdf8"
+                      stroke-width="4"
+                      stroke-dasharray="12 7"
+                      fill="none"/>
+
+                <!-- Internet router -->
+
+                <rect x="380" y="25"
+                      width="140" height="65"
+                      rx="12"
+                      fill="#12344b"
+                      stroke="#38bdf8"/>
+
+                <text x="450" y="52"
+                      text-anchor="middle"
+                      fill="#38bdf8"
+                      font-size="18"
+                      font-weight="bold">Internet</text>
+
+                <text x="450" y="74"
+                      text-anchor="middle"
+                      fill="#cbd5e1"
+                      font-size="12">Simulated WAN</text>
+
+                <!-- WAN addressing -->
+
+                <g fill="#cbd5e1"
+                   font-size="14"
+                   text-anchor="middle">
+
+                    <text x="240" y="110">8.8.8.0/24</text>
+                    <text x="240" y="130">Internet: 8.8.8.1</text>
+                    <text x="660" y="110">9.9.9.0/24</text>
+                    <text x="660" y="130">Internet: 9.9.9.1</text>
+
+                </g>
+
+                <!-- R1 -->
+
+                <rect x="120" y="190"
+                      width="120" height="60"
+                      rx="10"
+                      fill="#12344b"
+                      stroke="#38bdf8"/>
+
+                <text x="180" y="215"
+                      text-anchor="middle"
+                      fill="#38bdf8"
+                      font-size="18"
+                      font-weight="bold">R1</text>
+
+                <text x="180" y="237"
+                      text-anchor="middle"
+                      fill="#cbd5e1"
+                      font-size="12">VPN Endpoint</text>
+
+                <!-- R2 -->
+
+                <rect x="660" y="190"
+                      width="120" height="60"
+                      rx="10"
+                      fill="#12344b"
+                      stroke="#38bdf8"/>
+
+                <text x="720" y="215"
+                      text-anchor="middle"
+                      fill="#38bdf8"
+                      font-size="18"
+                      font-weight="bold">R2</text>
+
+                <text x="720" y="237"
+                      text-anchor="middle"
+                      fill="#cbd5e1"
+                      font-size="12">VPN Endpoint</text>
+
+                <!-- VPN information -->
+
+                <rect x="315" y="155"
+                      width="270" height="45"
+                      rx="8"
+                      fill="#164e63"
+                      stroke="#38bdf8"/>
+
+                <text x="450" y="183"
+                      text-anchor="middle"
+                      fill="#e0f2fe"
+                      font-size="17"
+                      font-weight="bold">Site-to-Site IPsec VPN</text>
+
+                <g fill="#7dd3fc"
+                   font-size="13"
+                   text-anchor="middle">
+
+                    <text x="290" y="208">8.8.8.2</text>
+                    <text x="610" y="208">9.9.9.2</text>
+                    <text x="450" y="248">AES Encryption | ESP</text>
+                    <text x="450" y="270">Crypto Map / ACL 101</text>
+
+                </g>
+
+                <!-- LAN information -->
+
+                <g fill="#cbd5e1"
+                   font-size="14">
+
+                    <text x="195" y="285">192.168.1.0/24</text>
+                    <text x="195" y="305">GW: 192.168.1.1</text>
+
+                    <text x="735" y="285">192.168.2.0/24</text>
+                    <text x="735" y="305">GW: 192.168.2.1</text>
+
+                </g>
+
+                <!-- Switches -->
+
+                <g fill="#1e293b" stroke="#64748b">
+
+                    <rect x="110" y="340"
+                          width="140" height="50" rx="7"/>
+
+                    <rect x="650" y="340"
+                          width="140" height="50" rx="7"/>
+
+                </g>
+
+                <g fill="#e2e8f0"
+                   font-size="15"
+                   text-anchor="middle">
+
+                    <text x="180" y="370">SW1</text>
+                    <text x="720" y="370">SW2</text>
+
+                </g>
+
+                <!-- Virtual PCs -->
+
+                <g fill="#1e293b" stroke="#94a3b8">
+
+                    <rect x="140" y="445"
+                          width="80" height="45" rx="5"/>
+
+                    <rect x="680" y="445"
+                          width="80" height="45" rx="5"/>
+
+                </g>
+
+                <g fill="#e2e8f0"
+                   font-size="14"
+                   text-anchor="middle">
+
+                    <text x="180" y="473">PC1</text>
+                    <text x="720" y="473">PC2</text>
+
+                    <text x="180" y="515">Site A | DHCP</text>
+                    <text x="720" y="515">Site B | DHCP</text>
+
+                </g>
+
+            </svg>
+
+            <p class="caption">
+                Logical network topology reconstructed from
+                the original GNS3 project and saved Cisco IOS
+                configurations. The dashed cyan line represents
+                the logical IPsec-protected communication path.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Technical Implementation</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>IKE Authentication</h3>
+                <p>
+                    Configured IKEv1 negotiation using AES
+                    encryption, pre-shared key authentication,
+                    and Diffie-Hellman Group 2.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>IPsec Encryption</h3>
+                <p>
+                    Configured an IPsec transform set using
+                    ESP-AES encryption and ESP-SHA-HMAC
+                    integrity protection in tunnel mode.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Crypto Maps</h3>
+                <p>
+                    Configured crypto maps to associate
+                    remote VPN peers, IPsec transform sets,
+                    and traffic selection policies.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Access Control Lists</h3>
+                <p>
+                    Implemented mirrored extended ACLs
+                    to identify traffic between the two
+                    LANs requiring IPsec protection.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>DHCP Services</h3>
+                <p>
+                    Configured separate DHCP pools for
+                    each local network, including default
+                    gateways and excluded address ranges.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>WAN Routing</h3>
+                <p>
+                    Configured serial WAN interfaces and
+                    static default routes to establish
+                    reachability across the simulated
+                    Internet infrastructure.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>IP Addressing Scheme</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>Interface</th>
+                        <th>IP Address</th>
+                        <th>Subnet Mask</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>R1</td>
+                        <td>Ethernet0/1</td>
+                        <td>192.168.1.1</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+
+                    <tr>
+                        <td>R1</td>
+                        <td>Serial2/0</td>
+                        <td>8.8.8.2</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+
+                    <tr>
+                        <td>Internet</td>
+                        <td>Serial2/0</td>
+                        <td>8.8.8.1</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+
+                    <tr>
+                        <td>Internet</td>
+                        <td>Serial2/1</td>
+                        <td>9.9.9.1</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+
+                    <tr>
+                        <td>R2</td>
+                        <td>Serial2/1</td>
+                        <td>9.9.9.2</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+
+                    <tr>
+                        <td>R2</td>
+                        <td>Ethernet0/1</td>
+                        <td>192.168.2.1</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+
+                    <tr>
+                        <td>PC1</td>
+                        <td>LAN</td>
+                        <td>DHCP</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+
+                    <tr>
+                        <td>PC2</td>
+                        <td>LAN</td>
+                        <td>DHCP</td>
+                        <td>255.255.255.0</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="caption">
+            Router addressing is extracted from the original
+            saved Cisco IOS configurations. Public WAN addresses
+            are used within the isolated academic simulation
+            and are not intended for deployment on a real network.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Cisco IOS Configuration Examples</h2>
+
+        <p>
+            The following excerpts document the original
+            academic lab configurations. Passwords,
+            pre-shared keys, and unrelated configuration
+            details have been intentionally omitted.
+        </p>
+
+        <h3>IKE Phase 1 Configuration</h3>
+
+        <p>
+            Both VPN endpoint routers use matching IKE
+            policies to negotiate the initial security
+            association.
+        </p>
+
+        <pre><code>crypto isakmp policy 1
+ encr aes
+ authentication pre-share
+ group 2</code></pre>
+
+        <h3>IPsec Transform Set</h3>
+
+        <p>
+            The transform set defines the encryption and
+            integrity mechanisms used to protect traffic.
+        </p>
+
+        <pre><code>crypto ipsec transform-set MYSET esp-aes esp-sha-hmac
+ mode tunnel</code></pre>
+
+        <h3>R1 - Traffic Selection ACL</h3>
+
+        <pre><code>access-list 101 permit ip 192.168.1.0 0.0.0.255 192.168.2.0 0.0.0.255</code></pre>
+
+        <h3>R2 - Traffic Selection ACL</h3>
+
+        <pre><code>access-list 101 permit ip 192.168.2.0 0.0.0.255 192.168.1.0 0.0.0.255</code></pre>
+
+        <p>
+            The mirrored access control lists identify
+            corresponding source and destination networks
+            on each VPN endpoint.
+        </p>
+
+        <h3>R1 - Crypto Map Configuration</h3>
+
+        <pre><code>crypto map LAN1_TO_LAN2 10 ipsec-isakmp
+ set peer 9.9.9.2
+ set transform-set MYSET
+ match address 101</code></pre>
+
+        <h3>R2 - Crypto Map Configuration</h3>
+
+        <pre><code>crypto map LAN2_TO_LAN1 10 ipsec-isakmp
+ set peer 8.8.8.2
+ set transform-set MYSET
+ match address 101</code></pre>
+
+        <h3>R1 - WAN Interface</h3>
+
+        <pre><code>interface Serial2/0
+ ip address 8.8.8.2 255.255.255.0
+ serial restart-delay 0
+ crypto map LAN1_TO_LAN2</code></pre>
+
+        <h3>R2 - WAN Interface</h3>
+
+        <pre><code>interface Serial2/1
+ ip address 9.9.9.2 255.255.255.0
+ serial restart-delay 0
+ crypto map LAN2_TO_LAN1</code></pre>
+
+        <h3>Static Default Routes</h3>
+
+        <pre><code>! R1
+ip route 0.0.0.0 0.0.0.0 Serial2/0
+
+! R2
+ip route 0.0.0.0 0.0.0.0 Serial2/1</code></pre>
+
+    </section>
+
+    <section>
+
+        <h2>DHCP Configuration</h2>
+
+        <p>
+            Each VPN endpoint router also provides DHCP
+            services for its respective local area network.
+            The first nine usable addresses are excluded
+            from dynamic allocation.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>Site A - LAN1</h3>
+
+                <p>Network: 192.168.1.0/24</p>
+                <p>Gateway: 192.168.1.1</p>
+                <p>Excluded: 192.168.1.1 - 192.168.1.9</p>
+                <p>Available: 192.168.1.10 - 192.168.1.254</p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Site B - LAN2</h3>
+
+                <p>Network: 192.168.2.0/24</p>
+                <p>Gateway: 192.168.2.1</p>
+                <p>Excluded: 192.168.2.1 - 192.168.2.9</p>
+                <p>Available: 192.168.2.10 - 192.168.2.254</p>
+
+            </div>
+
+        </div>
+
+        <h3 style="margin-top: 30px;">R1 - DHCP Pool</h3>
+
+        <pre><code>ip dhcp excluded-address 192.168.1.1 192.168.1.9
+
+ip dhcp pool LAN1
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.1</code></pre>
+
+        <h3>R2 - DHCP Pool</h3>
+
+        <pre><code>ip dhcp excluded-address 192.168.2.1 192.168.2.9
+
+ip dhcp pool LAN2
+ network 192.168.2.0 255.255.255.0
+ default-router 192.168.2.1</code></pre>
+
+    </section>
+
+    <section>
+
+        <h2>IPsec Traffic Flow</h2>
+
+        <p>
+            The following describes the expected communication
+            process when a host at Site A initiates traffic
+            toward a host at Site B.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>01 | Traffic Generation</h3>
+                <p>
+                    PC1 sends traffic destined for the
+                    remote 192.168.2.0/24 network through
+                    its default gateway.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>02 | Traffic Classification</h3>
+                <p>
+                    R1 evaluates the traffic against ACL 101
+                    associated with its crypto map.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>03 | VPN Negotiation</h3>
+                <p>
+                    If security associations do not already
+                    exist, the routers negotiate IKE and
+                    IPsec security associations.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>04 | Encryption</h3>
+                <p>
+                    Matching traffic is protected using
+                    IPsec ESP and forwarded across the
+                    simulated WAN.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>05 | Decryption</h3>
+                <p>
+                    R2 authenticates and decrypts the
+                    protected traffic using the established
+                    IPsec security association.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>06 | Delivery</h3>
+                <p>
+                    The original packet is forwarded
+                    through the destination LAN toward
+                    PC2.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Network Verification and Troubleshooting</h2>
+
+        <p>
+            The following commands provide a structured
+            verification workflow for troubleshooting
+            VPN connectivity, routing, DHCP services,
+            and security associations.
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Command</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td><code>show ip interface brief</code></td>
+                        <td>Verify interface status and addressing.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show ip route</code></td>
+                        <td>Verify connected networks and default routes.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show crypto isakmp policy</code></td>
+                        <td>Inspect configured IKE policies.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show crypto isakmp sa</code></td>
+                        <td>Inspect IKE security association status.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show crypto ipsec sa</code></td>
+                        <td>Inspect IPsec associations and encryption counters.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show crypto map</code></td>
+                        <td>Verify VPN peers and crypto map policies.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show access-lists 101</code></td>
+                        <td>Verify traffic selection rules and match counters.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show ip dhcp binding</code></td>
+                        <td>Inspect assigned DHCP leases.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show ip dhcp pool</code></td>
+                        <td>Verify DHCP pool utilization.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>ping</code></td>
+                        <td>Test endpoint reachability and generate matching VPN traffic.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>traceroute</code></td>
+                        <td>Investigate routing and connectivity issues.</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="note">
+            <strong>Verification Status:</strong>
+            This portfolio documents the original saved
+            GNS3 topology and Cisco IOS startup configurations.
+            Live VPN negotiation, encryption counters, DHCP
+            leases, and end-to-end connectivity have not
+            been independently revalidated for this
+            portfolio publication.
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Policy-Based IPsec vs. GRE over IPsec</h2>
+
+        <p>
+            This project complements my GRE over IPsec VPN
+            project by demonstrating a different approach
+            to secure site-to-site communication.
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Policy-Based IPsec</th>
+                        <th>GRE over IPsec</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Traffic Selection</td>
+                        <td>Crypto map and ACL</td>
+                        <td>Traffic routed through GRE tunnel</td>
+                    </tr>
+
+                    <tr>
+                        <td>Logical Tunnel Interface</td>
+                        <td>Not required</td>
+                        <td>GRE tunnel interface</td>
+                    </tr>
+
+                    <tr>
+                        <td>Routing in Original Labs</td>
+                        <td>Static routing</td>
+                        <td>OSPF and static routing</td>
+                    </tr>
+
+                    <tr>
+                        <td>Multicast Support</td>
+                        <td>Not directly supported by this configuration</td>
+                        <td>Supported through GRE encapsulation</td>
+                    </tr>
+
+                    <tr>
+                        <td>Traffic Protection</td>
+                        <td>IPsec ESP</td>
+                        <td>IPsec-protected GRE</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <a class="button" href="gre-over-ipsec.html">
+            View GRE over IPsec Project
+        </a>
+
+    </section>
+
+    <section>
+
+        <h2>Security Considerations</h2>
+
+        <p>
+            Although the original lab uses AES encryption,
+            several aspects of its cryptographic configuration
+            reflect legacy networking technologies.
+            Modern production deployments should use current
+            security standards and supported cryptographic
+            algorithms.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>Original Lab Configuration</h3>
+
+                <ul>
+                    <li>IKEv1 negotiation</li>
+                    <li>AES encryption</li>
+                    <li>ESP-SHA-HMAC integrity</li>
+                    <li>Diffie-Hellman Group 2</li>
+                    <li>Pre-shared key authentication</li>
+                    <li>Cisco IOS 15.4</li>
+                </ul>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Modern Security Recommendations</h3>
+
+                <ul>
+                    <li>IKEv2 negotiation</li>
+                    <li>AES-GCM authenticated encryption</li>
+                    <li>Modern Diffie-Hellman groups</li>
+                    <li>Strong credential management</li>
+                    <li>Perfect Forward Secrecy</li>
+                    <li>Centralized monitoring and logging</li>
+                    <li>Supported network operating systems</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="note">
+            Modern security recommendations represent
+            proposed improvements and were not implemented
+            in the original saved academic lab.
+            Authentication secrets have been excluded
+            from this public portfolio.
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Skills Demonstrated</h2>
+
+        <div>
+
+            <span class="tag">Cisco IOS Configuration</span>
+            <span class="tag">Site-to-Site VPNs</span>
+            <span class="tag">IPsec</span>
+            <span class="tag">IKE Authentication</span>
+            <span class="tag">AES Encryption</span>
+            <span class="tag">Crypto Maps</span>
+            <span class="tag">Extended ACLs</span>
+            <span class="tag">DHCP Configuration</span>
+            <span class="tag">Static Routing</span>
+            <span class="tag">IPv4 Addressing</span>
+            <span class="tag">Subnetting</span>
+            <span class="tag">Serial WAN Connectivity</span>
+            <span class="tag">Network Virtualization</span>
+            <span class="tag">Network Security</span>
+            <span class="tag">Technical Documentation</span>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Professional Relevance</h2>
+
+        <p>
+            This project complements my professional
+            experience as a Site Reliability Technical Lead
+            by demonstrating my understanding of network
+            infrastructure, secure connectivity, traffic
+            classification, and structured troubleshooting.
+        </p>
+
+        <p>
+            Understanding how routing, encryption, access
+            control policies, and network services interact
+            is valuable when supporting complex infrastructure
+            environments. These concepts contribute to my
+            continued professional development in network
+            engineering, infrastructure reliability,
+            cybersecurity, and cloud technologies.
+        </p>
+
+        <a class="button" href="../index.html#projects">
+            Back to Academic Projects
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+
+    Dylan Lightfoot | Professional &amp; Academic Portfolio
+
+    <br>
+
+    CYS 484 | Cisco IOS Site-to-Site IPsec VPN Lab
+
+</footer>
+
+</body>
+</html>

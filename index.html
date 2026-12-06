@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dylan Lightfoot | Professional Portfolio</title>
+
+<style>
+:root {
+    --background: #0b1120;
+    --surface: #111c30;
+    --border: #26354c;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #a0aec0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0b1120f5;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--accent);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-right: 18px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    padding: 100px 8%;
+    background: radial-gradient(
+        ellipse at top right,
+        #173653,
+        #0b1120 65%
+    );
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.1;
+    margin: 18px 0;
+    color: white;
+}
+
+.hero h2 {
+    font-size: clamp(20px, 3vw, 30px);
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.hero p {
+    max-width: 780px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    margin: 12px 12px 0 0;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.button.primary {
+    background: var(--accent);
+    color: #0b1120;
+}
+
+.button:hover {
+    opacity: 0.8;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 6%;
+}
+
+section {
+    padding: 60px 0;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 100px;
+}
+
+.section-title {
+    font-size: 30px;
+    color: white;
+    margin-top: 0;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--accent);
+    padding-left: 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.card h3 {
+    color: var(--accent);
+    margin-top: 0;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.tag {
+    display: inline-block;
+    padding: 5px 12px;
+    margin: 4px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #16253b;
+    color: #bae6fd;
+    font-size: 13px;
+}
+
+.timeline {
+    border-left: 2px solid var(--accent);
+    padding-left: 25px;
+    margin-left: 10px;
+}
+
+.role {
+    margin-bottom: 35px;
+}
+
+.role h3 {
+    margin-bottom: 4px;
+    color: white;
+}
+
+.company {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.status {
+    display: inline-block;
+    color: #94a3b8;
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+footer a {
+    color: var(--accent);
+}
+
+@media (max-width: 600px) {
+    nav {
+        position: static;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+
+    section {
+        padding: 40px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">DL | Portfolio</div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#internship">Internship</a>
+        <a href="#resume">Resume</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="eyebrow">Professional &amp; Academic Portfolio</div>
+
+    <h1>Dylan Lightfoot</h1>
+
+    <h2>Site Reliability Technical Lead</h2>
+
+    <p>
+        IT Infrastructure | Networking | Cybersecurity |
+        Automation | Technical Leadership
+    </p>
+
+    <p>
+        Dedicated to improving infrastructure reliability,
+        solving complex technical problems, developing
+        technical teams, and continuously expanding my
+        knowledge as an IT professional.
+    </p>
+
+    <a class="button primary" href="#projects">Explore My Projects</a>
+    <a class="button" href="#resume">Resume</a>
+</header>
+
+<main>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+
+    <p>
+        I am a Site Reliability Technical Lead with
+        professional experience supporting large-scale IT
+        infrastructure in a 24/7 operational environment.
+        Throughout my career, I have progressed through
+        multiple technical positions, developing experience
+        in hardware diagnostics, networking, Linux systems,
+        infrastructure reliability, and technical leadership.
+    </p>
+
+    <p>
+        I am currently pursuing my bachelor's degree at
+        Northern Kentucky University with a minor in
+        Organizational Leadership. My goal is to combine
+        my technical experience and education to continue
+        advancing into higher-level engineering and
+        leadership opportunities.
+    </p>
+
+    <p>
+        I am particularly interested in infrastructure
+        automation, cloud computing, network engineering,
+        system reliability, and developing effective
+        technical teams.
+    </p>
+</section>
+
+<section id="experience">
+    <h2 class="section-title">Professional Experience</h2>
+
+    <div class="timeline">
+
+        <div class="role">
+            <span class="status">Current Position</span>
+            <h3>Site Reliability Technical Lead</h3>
+            <div class="company">Jabil</div>
+
+            <ul>
+                <li>Provide technical guidance and mentorship to team members.</li>
+                <li>Support infrastructure reliability and operational efficiency.</li>
+                <li>Coordinate troubleshooting, escalations, and technical incidents.</li>
+                <li>Collaborate with engineering and cross-functional teams.</li>
+                <li>Identify opportunities for automation and process improvement.</li>
+                <li>Support efforts to reduce mean time to resolution (MTTR).</li>
+            </ul>
+        </div>
+
+        <div class="role">
+            <h3>Site Reliability Technician</h3>
+            <div class="company">Jabil</div>
+
+            <ul>
+                <li>Supported enterprise infrastructure and data center operations.</li>
+                <li>Troubleshot Linux, networking, hardware, and system issues.</li>
+                <li>Utilized monitoring tools and diagnostic utilities.</li>
+                <li>Assisted with infrastructure deployments and improvements.</li>
+            </ul>
+        </div>
+
+        <div class="role">
+            <h3>Diagnostic Technician I</h3>
+            <div class="company">Jabil</div>
+
+            <ul>
+                <li>Performed hardware diagnostics and technical troubleshooting.</li>
+                <li>Identified system failures and supported corrective actions.</li>
+                <li>Developed a foundation in enterprise hardware and IT operations.</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Networking</h3>
+            <span class="tag">TCP/IP</span>
+            <span class="tag">DHCP</span>
+            <span class="tag">DNS</span>
+            <span class="tag">VLANs</span>
+            <span class="tag">Switching</span>
+            <span class="tag">Routing</span>
+            <span class="tag">Arista EOS</span>
+        </div>
+
+        <div class="card">
+            <h3>Systems &amp; Infrastructure</h3>
+            <span class="tag">Linux</span>
+            <span class="tag">Ubuntu</span>
+            <span class="tag">Windows</span>
+            <span class="tag">IPMI</span>
+            <span class="tag">Redfish</span>
+            <span class="tag">Server Hardware</span>
+        </div>
+
+        <div class="card">
+            <h3>Automation &amp; Scripting</h3>
+            <span class="tag">Python</span>
+            <span class="tag">Bash</span>
+            <span class="tag">PowerShell</span>
+            <span class="tag">YAML</span>
+            <span class="tag">GitHub</span>
+        </div>
+
+        <div class="card">
+            <h3>Cybersecurity &amp; Monitoring</h3>
+            <span class="tag">Zabbix</span>
+            <span class="tag">Wireshark</span>
+            <span class="tag">Nmap</span>
+            <span class="tag">tcpdump</span>
+            <span class="tag">Log Analysis</span>
+            <span class="tag">Incident Triage</span>
+        </div>
+
+        <div class="card">
+            <h3>Site Reliability</h3>
+            <span class="tag">MTTR</span>
+            <span class="tag">Troubleshooting</span>
+            <span class="tag">Root Cause Analysis</span>
+            <span class="tag">System Monitoring</span>
+            <span class="tag">Documentation</span>
+        </div>
+
+        <div class="card">
+            <h3>Technical Leadership</h3>
+            <span class="tag">Mentoring</span>
+            <span class="tag">Coaching</span>
+            <span class="tag">Communication</span>
+            <span class="tag">Decision-Making</span>
+            <span class="tag">Team Development</span>
+        </div>
+
+    </div>
+</section>
+
+<section id="education">
+    <h2 class="section-title">Education &amp; Certifications</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Northern Kentucky University</h3>
+            <p>Bachelor's Degree — In Progress</p>
+            <p>Minor: Organizational Leadership</p>
+            <p>Expected Graduation: Spring 2027</p>
+        </div>
+
+        <div class="card">
+            <h3>Moorpark College</h3>
+            <p>Associate of Science</p>
+            <p>Cybersecurity &amp; Computer Networking</p>
+            <p>2022 – 2024</p>
+        </div>
+
+        <div class="card">
+            <h3>Certifications &amp; Training</h3>
+            <ul>
+                <li>CompTIA Network+</li>
+                <li>CompTIA Security+</li>
+                <li>AWS Cloud Practitioner Coursework</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">Academic Projects</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Python Programming</h3>
+            <p>
+                Academic programming projects demonstrating
+                functions, dictionaries, user input,
+                calculations, and problem-solving.
+            </p>
+            <span class="status">Artifact pending upload</span>
+        </div>
+
+        <div class="card">
+            <h3>Public Health Data Analysis</h3>
+            <p>
+                Technical writing and data visualization
+                project analyzing public health statistics
+                and communicating findings through charts.
+            </p>
+            <span class="status">Artifact pending upload</span>
+        </div>
+
+        <div class="card">
+            <h3>Technical Documentation</h3>
+            <p>
+                Technical description of mechanical keyboard
+                components, supported by visual explanations
+                and research.
+            </p>
+            <span class="status">Artifact pending upload</span>
+        </div>
+
+        <div class="card">
+            <h3>Cybersecurity &amp; Privacy</h3>
+            <p>
+                Academic research examining cybersecurity,
+                surveillance, individual privacy, and ethical
+                responsibilities.
+            </p>
+            <span class="status">Artifact pending upload</span>
+        </div>
+
+        <div class="card">
+            <h3>Organizational Leadership</h3>
+            <p>
+                Coursework exploring leadership styles,
+                organizational change, ethical decision-making,
+                motivation, and team development.
+            </p>
+            <span class="status">Artifact pending upload</span>
+        </div>
+
+    </div>
+</section>
+
+<section id="technical-projects">
+    <h2 class="section-title">Technical Projects</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Layer 3 Spine-Leaf Architecture</h3>
+            <p>
+                Planned portfolio demonstration of scalable
+                data center network architecture and the
+                transition from Layer 2 to Layer 3 networking.
+            </p>
+            <span class="tag">Networking</span>
+            <span class="tag">Infrastructure</span>
+            <p class="status">Demonstration planned</p>
+        </div>
+
+        <div class="card">
+            <h3>Infrastructure Automation</h3>
+            <p>
+                Planned original scripting examples focused
+                on reducing repetitive tasks and improving
+                operational efficiency.
+            </p>
+            <span class="tag">Python</span>
+            <span class="tag">Bash</span>
+            <p class="status">Demonstration planned</p>
+        </div>
+
+        <div class="card">
+            <h3>System Reliability &amp; Incident Response</h3>
+            <p>
+                Planned simulated troubleshooting scenarios
+                demonstrating incident triage, monitoring,
+                root cause analysis, and escalation.
+            </p>
+            <span class="tag">Linux</span>
+            <span class="tag">SRE</span>
+            <p class="status">Demonstration planned</p>
+        </div>
+
+    </div>
+
+    <p>
+        Portfolio demonstrations will use original examples,
+        simulated environments, or approved materials to
+        protect employer confidentiality.
+    </p>
+</section>
+
+<section id="internship">
+    <h2 class="section-title">Internship Content</h2>
+
+    <p>
+        My internship experience is connected to my current
+        professional role as a Site Reliability Technical Lead.
+        My learning objectives focus on continuing to develop
+        my technical abilities, strengthening my leadership
+        skills, and completing my bachelor's degree.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Learning Objective 1</h3>
+            <p>
+                Develop stronger communication, coaching,
+                decision-making, and technical leadership skills.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Learning Objective 2</h3>
+            <p>
+                Expand technical knowledge in Linux,
+                networking, cloud infrastructure, and automation.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Learning Objective 3</h3>
+            <p>
+                Complete my bachelor's degree while preparing
+                for future engineering and leadership opportunities.
+            </p>
+        </div>
+
+    </div>
+
+    <p>
+        Additional internship materials and approved
+        professional work examples will be added as appropriate.
+    </p>
+</section>
+
+<section id="resume">
+    <h2 class="section-title">Professional Resume</h2>
+
+    <div class="card">
+        <h3>Dylan Lightfoot</h3>
+        <p>
+            Site Reliability Technical Lead |
+            IT Infrastructure | Networking | Cybersecurity
+        </p>
+        <span class="status">Resume PDF pending upload</span>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>Dylan Lightfoot | Professional &amp; Academic Portfolio</p>
+    <p>Built with GitHub Pages</p>
+    <a href="https://github.com/dylanray5213">GitHub Profile</a>
+</footer>
+
+</body>
+</html>

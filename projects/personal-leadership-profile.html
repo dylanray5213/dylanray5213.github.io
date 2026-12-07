@@ -1,0 +1,1426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Leadership Profile | Dylan Lightfoot</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b111c;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        nav {
+            background: #0b111c;
+            border-bottom: 1px solid #334155;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            padding: 75px 8%;
+            background: linear-gradient(120deg, #0b111c, #10283b);
+            border-bottom: 1px solid #334155;
+        }
+
+        .eyebrow {
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        h2 {
+            border-left: 4px solid #0284c7;
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            color: #38bdf8;
+            margin-top: 0;
+        }
+
+        p, li {
+            color: #cbd5e1;
+        }
+
+        .hero p {
+            max-width: 850px;
+            font-size: 18px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 25px;
+        }
+
+        section {
+            padding: 35px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 4px;
+            background: #10283b;
+            border: 1px solid #245475;
+            border-radius: 6px;
+            color: #38bdf8;
+            font-size: 13px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #087ba5;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .button:hover {
+            background: #0369a1;
+        }
+
+        .note {
+            background: #111827;
+            border-left: 4px solid #38bdf8;
+            padding: 22px;
+            margin-top: 20px;
+        }
+
+        .metric {
+            color: #38bdf8;
+            font-size: 42px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .metric-label {
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+
+        .progress {
+            display: flex;
+            gap: 6px;
+            margin: 20px 0;
+        }
+
+        .progress span {
+            flex: 1;
+            height: 12px;
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        .progress .filled {
+            background: #0284c7;
+        }
+
+        .timeline {
+            border-left: 2px solid #0284c7;
+            margin: 30px 0 30px 12px;
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -39px;
+            top: 28px;
+            width: 14px;
+            height: 14px;
+            background: #38bdf8;
+            border: 3px solid #0b111c;
+            border-radius: 50%;
+        }
+
+        .stage {
+            color: #38bdf8;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .framework-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .framework {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .framework-strength {
+            border-top: 4px solid #38bdf8;
+        }
+
+        .framework-growth {
+            border-top: 4px solid #94a3b8;
+        }
+
+        .status {
+            display: inline-block;
+            color: #94a3b8;
+            border: 1px solid #475569;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .smart-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 15px;
+            padding: 20px;
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 10px;
+        }
+
+        .smart-letter {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #10283b;
+            border: 1px solid #245475;
+            border-radius: 8px;
+            color: #38bdf8;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .smart-row h3 {
+            margin-bottom: 5px;
+        }
+
+        .smart-row p {
+            margin: 0;
+        }
+
+        .references a {
+            color: #38bdf8;
+            overflow-wrap: anywhere;
+        }
+
+        .references li {
+            margin-bottom: 18px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 45px 6%;
+            }
+
+            nav {
+                padding: 15px;
+            }
+
+            main {
+                padding: 15px;
+            }
+
+            .framework-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .smart-row {
+                gap: 12px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="../index.html">DL | Portfolio</a>
+    <a href="../index.html#projects">Back to Projects</a>
+</nav>
+
+<header class="hero">
+
+    <div class="eyebrow">
+        Academic Project | Organizational Leadership
+    </div>
+
+    <h1>Personal Leadership Profile</h1>
+
+    <h3>
+        Leadership Philosophy, Self-Awareness &amp;
+        Professional Development
+    </h3>
+
+    <p>
+        An academic exploration of my leadership identity,
+        personal strengths, development opportunities,
+        and long-term vision for becoming an effective,
+        adaptable, and people-centered leader.
+    </p>
+
+    <div>
+        <span class="tag">Democratic Leadership</span>
+        <span class="tag">Relational Leadership</span>
+        <span class="tag">Organizational Culture</span>
+        <span class="tag">Self-Assessment</span>
+        <span class="tag">Professional Development</span>
+        <span class="tag">Team Empowerment</span>
+    </div>
+
+    <a class="button" href="#leadership-profile">
+        Explore Leadership Profile
+    </a>
+
+</header>
+
+<main>
+
+    <section>
+
+        <h2>Project Overview</h2>
+
+        <p>
+            This personal leadership profile was developed
+            as part of my LDR 308: Leadership Development
+            coursework at Northern Kentucky University.
+            The project combined leadership theory,
+            self-assessments, academic research,
+            personal reflection, and professional
+            development planning.
+        </p>
+
+        <p>
+            The primary objective was to establish a
+            clearer understanding of my leadership identity,
+            identify opportunities for improvement, and
+            develop a realistic plan for continued growth.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Course</h3>
+                <p>LDR 308: Leadership Development</p>
+            </div>
+
+            <div class="card">
+                <h3>Institution</h3>
+                <p>Northern Kentucky University</p>
+                <p>Organizational Leadership Minor</p>
+            </div>
+
+            <div class="card">
+                <h3>Academic Period</h3>
+                <p>Fall 2025</p>
+                <p>September 28, 2025</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="leadership-profile">
+
+        <h2>Leadership Philosophy</h2>
+
+        <p>
+            My leadership philosophy is grounded in
+            collaboration, fairness, empathy, and
+            creating an environment where individuals
+            feel heard, supported, and empowered.
+        </p>
+
+        <p>
+            I believe effective leadership requires
+            more than technical knowledge or positional
+            authority. It requires the ability to
+            develop relationships, communicate expectations,
+            adapt to challenges, and guide individuals
+            toward a shared purpose.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>Democratic Leadership</h3>
+
+                <p>
+                    My primary leadership style emphasizes
+                    collaboration and participation in
+                    decision-making.
+                </p>
+
+                <ul>
+                    <li>Open communication</li>
+                    <li>Shared decision-making</li>
+                    <li>Fairness and inclusion</li>
+                    <li>Team collaboration</li>
+                    <li>Respect for individual perspectives</li>
+                </ul>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Relational Leadership</h3>
+
+                <p>
+                    The Relational Leadership Model
+                    reflects my emphasis on relationships,
+                    empowerment, and meaningful
+                    connections with others.
+                </p>
+
+                <ul>
+                    <li>Inclusivity</li>
+                    <li>Empowerment</li>
+                    <li>Shared purpose</li>
+                    <li>Relationship development</li>
+                    <li>Supporting individual growth</li>
+                </ul>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Situational Leadership</h3>
+
+                <p>
+                    Developing greater flexibility
+                    allows me to adapt my leadership
+                    approach to the needs of the team
+                    and the circumstances of a situation.
+                </p>
+
+                <ul>
+                    <li>Adaptability</li>
+                    <li>Context-based decision-making</li>
+                    <li>Flexible communication</li>
+                    <li>Balancing support and direction</li>
+                    <li>Responding to changing priorities</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="note">
+
+            <strong>Leadership Philosophy:</strong>
+
+            My goal is to maintain a people-centered
+            leadership approach while developing the
+            confidence and assertiveness necessary
+            to establish accountability, address
+            challenges, and make difficult decisions.
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Leadership Self-Assessments</h2>
+
+        <p>
+            Self-assessments completed during the course
+            provided opportunities to reflect on my
+            personality, perseverance, leadership
+            tendencies, and development needs.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <div class="metric-label">
+                    Personality Assessment
+                </div>
+
+                <div class="metric">INFJ-T</div>
+
+                <h3>Advocate Personality</h3>
+
+                <p>
+                    My personality assessment encouraged
+                    reflection on empathy, vision,
+                    meaningful relationships, and
+                    the desire to positively influence
+                    others.
+                </p>
+
+                <p>
+                    It also helped identify assertive
+                    communication and conflict management
+                    as important development opportunities.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="metric-label">
+                    Original Grit Assessment
+                </div>
+
+                <div class="metric">3 / 5</div>
+
+                <div class="progress"
+                     role="img"
+                     aria-label="Original grit score of three out of five">
+
+                    <span class="filled"></span>
+                    <span class="filled"></span>
+                    <span class="filled"></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <h3>Perseverance &amp; Resilience</h3>
+
+                <p>
+                    My original assessment highlighted
+                    persistence while identifying
+                    opportunities to strengthen
+                    long-term consistency and resilience.
+                </p>
+
+                <p>
+                    Development target: improve toward
+                    a score of 4 or 5 through intentional
+                    habits and continued self-reflection.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="note">
+
+            These results represent self-assessments
+            completed during the original 2025 coursework.
+            They are presented as tools for reflection
+            and development rather than definitive
+            measures of leadership effectiveness.
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Leadership Strengths &amp; Development Opportunities</h2>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>Leadership Strengths</h3>
+
+                <ul>
+                    <li>Empathy and interpersonal awareness</li>
+                    <li>Collaboration and teamwork</li>
+                    <li>Relationship development</li>
+                    <li>Inclusivity and fairness</li>
+                    <li>Adaptability</li>
+                    <li>Supporting the growth of others</li>
+                </ul>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Development Opportunities</h3>
+
+                <ul>
+                    <li>Assertive communication</li>
+                    <li>Constructive conflict management</li>
+                    <li>Confidence in difficult decisions</li>
+                    <li>Long-term perseverance</li>
+                    <li>Balancing empathy with authority</li>
+                    <li>Establishing clear accountability</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Leadership Development Roadmap</h2>
+
+        <p>
+            My original academic profile established
+            four interconnected stages of leadership
+            development, beginning with self-awareness
+            and continuing through ongoing evaluation.
+        </p>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <div class="stage">Stage 01</div>
+
+                <h3>Leadership Now</h3>
+
+                <p>
+                    Identify my existing leadership style,
+                    personality characteristics, strengths,
+                    and opportunities for improvement.
+                </p>
+
+                <p>
+                    Establish a foundation built on
+                    democratic and relational leadership,
+                    collaboration, empathy, and inclusion.
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="stage">Stage 02</div>
+
+                <h3>Leadership Future</h3>
+
+                <p>
+                    Develop a leadership approach that
+                    balances empathy with authority,
+                    inspires trust, encourages accountability,
+                    and guides individuals through challenges
+                    with confidence.
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="stage">Stage 03</div>
+
+                <h3>Leadership Development Plan</h3>
+
+                <p>
+                    Apply leadership frameworks,
+                    practice assertive communication,
+                    seek mentorship, establish clear
+                    expectations, and participate in
+                    professional development opportunities.
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="stage">Stage 04</div>
+
+                <h3>Leadership Self-Assessment</h3>
+
+                <p>
+                    Evaluate development through
+                    recurring reflection, feedback
+                    from peers and supervisors,
+                    reassessment, and observation
+                    of team responses.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Competing Values Framework</h2>
+
+        <p>
+            The Competing Values Framework helped me
+            identify my natural organizational culture
+            preferences and recognize the importance
+            of developing greater leadership versatility.
+        </p>
+
+        <p>
+            My original reflection identified stronger
+            tendencies toward clan and adhocracy cultures,
+            with hierarchy and market cultures representing
+            opportunities for continued development.
+        </p>
+
+        <div class="framework-grid">
+
+            <div class="framework framework-strength">
+
+                <span class="status">
+                    Natural Preference
+                </span>
+
+                <h3 style="margin-top: 15px;">Clan Culture</h3>
+
+                <p>
+                    Emphasizes collaboration, relationships,
+                    participation, and individual development.
+                </p>
+
+                <ul>
+                    <li>Teamwork</li>
+                    <li>Mentorship</li>
+                    <li>Employee engagement</li>
+                    <li>Shared values</li>
+                </ul>
+
+            </div>
+
+            <div class="framework framework-strength">
+
+                <span class="status">
+                    Natural Preference
+                </span>
+
+                <h3 style="margin-top: 15px;">Adhocracy Culture</h3>
+
+                <p>
+                    Emphasizes adaptability, innovation,
+                    creativity, and responsiveness to change.
+                </p>
+
+                <ul>
+                    <li>Innovation</li>
+                    <li>Flexibility</li>
+                    <li>Creative problem-solving</li>
+                    <li>Continuous improvement</li>
+                </ul>
+
+            </div>
+
+            <div class="framework framework-growth">
+
+                <span class="status">
+                    Development Focus
+                </span>
+
+                <h3 style="margin-top: 15px;">Hierarchy Culture</h3>
+
+                <p>
+                    Emphasizes structure, consistency,
+                    coordination, and established processes.
+                </p>
+
+                <ul>
+                    <li>Clear expectations</li>
+                    <li>Process consistency</li>
+                    <li>Defined responsibilities</li>
+                    <li>Operational discipline</li>
+                </ul>
+
+            </div>
+
+            <div class="framework framework-growth">
+
+                <span class="status">
+                    Development Focus
+                </span>
+
+                <h3 style="margin-top: 15px;">Market Culture</h3>
+
+                <p>
+                    Emphasizes achievement, performance,
+                    accountability, and measurable results.
+                </p>
+
+                <ul>
+                    <li>Performance objectives</li>
+                    <li>Results-oriented leadership</li>
+                    <li>Accountability</li>
+                    <li>Goal achievement</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="note">
+
+            <strong>Development Objective:</strong>
+
+            Rather than replacing my existing leadership
+            strengths, my objective is to expand my
+            versatility by incorporating greater structure,
+            accountability, and results-oriented
+            decision-making.
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Leadership Frameworks &amp; Application</h2>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>Appreciative Inquiry</h3>
+
+                <p>
+                    Appreciative Inquiry encourages
+                    identifying existing strengths and
+                    building upon successful practices.
+                </p>
+
+                <p>
+                    My development plan incorporates this
+                    approach to encourage constructive
+                    collaboration and creative solutions.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Social Change Model</h3>
+
+                <p>
+                    The Social Change Model emphasizes
+                    leadership as a collaborative process
+                    that contributes to positive change.
+                </p>
+
+                <p>
+                    Citizenship was particularly meaningful
+                    to my development plan because it
+                    extends leadership responsibility
+                    beyond the immediate team.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Relational Leadership Model</h3>
+
+                <p>
+                    This model provides a foundation for
+                    developing inclusive, empowering,
+                    and purpose-driven relationships.
+                </p>
+
+                <p>
+                    My objective is to ensure individuals
+                    feel valued while contributing toward
+                    meaningful shared goals.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Situational Leadership</h3>
+
+                <p>
+                    Situational leadership supports
+                    adapting communication and leadership
+                    behaviors to changing circumstances.
+                </p>
+
+                <p>
+                    This complements my relational
+                    approach by encouraging flexibility
+                    when different situations require
+                    different levels of support or direction.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Motivation &amp; Engagement</h3>
+
+                <p>
+                    Effective leadership requires
+                    recognizing both intrinsic and
+                    extrinsic sources of motivation.
+                </p>
+
+                <p>
+                    Recognition, professional growth,
+                    meaningful work, and shared purpose
+                    can contribute to employee engagement.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Organizational Culture</h3>
+
+                <p>
+                    Organizational culture influences
+                    how individuals communicate,
+                    collaborate, and respond to challenges.
+                </p>
+
+                <p>
+                    My leadership vision emphasizes
+                    intentionally developing a culture
+                    that values both accountability and care.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>SMART Leadership Development Goal</h2>
+
+        <div class="note">
+
+            <strong>Original Academic Goal:</strong>
+
+            By the end of 2025, develop more assertive
+            communication skills to balance empathy
+            with authority in leadership roles through
+            workplace practice, constructive feedback,
+            and monthly progress tracking.
+
+        </div>
+
+        <p>
+            The following breakdown illustrates how
+            my original development objective aligns
+            with the SMART goal framework.
+        </p>
+
+        <div class="smart-row">
+
+            <div class="smart-letter">S</div>
+
+            <div>
+                <h3>Specific</h3>
+                <p>
+                    Develop assertive communication
+                    while maintaining empathy and
+                    respect for others.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="smart-row">
+
+            <div class="smart-letter">M</div>
+
+            <div>
+                <h3>Measurable</h3>
+                <p>
+                    Track progress monthly and seek
+                    constructive feedback from peers,
+                    mentors, and supervisors.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="smart-row">
+
+            <div class="smart-letter">A</div>
+
+            <div>
+                <h3>Achievable</h3>
+                <p>
+                    Practice assertive communication
+                    in existing workplace situations
+                    and professional interactions.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="smart-row">
+
+            <div class="smart-letter">R</div>
+
+            <div>
+                <h3>Relevant</h3>
+                <p>
+                    Strengthen leadership effectiveness,
+                    conflict management, accountability,
+                    and decision-making.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="smart-row">
+
+            <div class="smart-letter">T</div>
+
+            <div>
+                <h3>Time-Bound</h3>
+                <p>
+                    The original academic goal established
+                    the end of 2025 as its target deadline.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="note">
+
+            <strong>Historical Goal:</strong>
+
+            This objective is documented as part of my
+            original 2025 leadership development plan.
+            Its completion has not been formally evaluated
+            within this portfolio project.
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Measuring Leadership Development</h2>
+
+        <p>
+            Leadership development requires ongoing
+            evaluation rather than relying exclusively
+            on personal perceptions of improvement.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>01 | Monthly Reflection</h3>
+
+                <p>
+                    Evaluate communication habits,
+                    challenging interactions, and
+                    progress toward development goals.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>02 | Constructive Feedback</h3>
+
+                <p>
+                    Seek perspectives from mentors,
+                    peers, colleagues, and supervisors
+                    to identify observable improvements.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>03 | Grit Reassessment</h3>
+
+                <p>
+                    Revisit the original grit assessment
+                    to reflect on changes in perseverance
+                    and long-term consistency.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>04 | Team Engagement</h3>
+
+                <p>
+                    Observe whether team members feel
+                    supported, motivated, and clear
+                    about their responsibilities.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>05 | Conflict Management</h3>
+
+                <p>
+                    Reflect on confidence and effectiveness
+                    when addressing disagreements,
+                    difficult conversations, and
+                    challenging decisions.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>06 | Continuous Learning</h3>
+
+                <p>
+                    Continue developing leadership
+                    capabilities through mentorship,
+                    professional development,
+                    and practical experience.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Professional Relevance</h2>
+
+        <p>
+            As a Site Reliability Technical Lead,
+            I recognize the importance of combining
+            technical expertise with effective
+            communication, collaboration, accountability,
+            and people development.
+        </p>
+
+        <p>
+            The leadership concepts explored in this
+            academic project provide a foundation for
+            supporting technical teams in complex,
+            fast-paced infrastructure environments.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>Technical Mentorship</h3>
+
+                <p>
+                    Supporting technicians through
+                    knowledge sharing, coaching,
+                    troubleshooting guidance,
+                    and professional development.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Operational Decision-Making</h3>
+
+                <p>
+                    Balancing collaboration with the
+                    need for timely, confident decisions
+                    when addressing infrastructure
+                    reliability challenges.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Cross-Functional Collaboration</h3>
+
+                <p>
+                    Building effective working
+                    relationships across technical,
+                    engineering, and operational teams.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Continuous Improvement</h3>
+
+                <p>
+                    Encouraging knowledge sharing,
+                    process improvement, documentation,
+                    and opportunities to improve
+                    operational effectiveness.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Team Accountability</h3>
+
+                <p>
+                    Establishing clear expectations
+                    while maintaining a supportive
+                    environment that encourages
+                    individual and team growth.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Adaptability Under Pressure</h3>
+
+                <p>
+                    Adjusting communication and
+                    leadership approaches based on
+                    operational priorities, team needs,
+                    and changing circumstances.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="note">
+
+            The professional applications presented
+            in this section connect my academic
+            leadership development to my current
+            technical leadership role. They are
+            contemporary reflections rather than
+            claims of measured outcomes from the
+            original academic assignment.
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Skills &amp; Competencies</h2>
+
+        <div>
+
+            <span class="tag">Democratic Leadership</span>
+            <span class="tag">Relational Leadership</span>
+            <span class="tag">Situational Leadership</span>
+            <span class="tag">Team Development</span>
+            <span class="tag">Mentorship</span>
+            <span class="tag">Interpersonal Communication</span>
+            <span class="tag">Conflict Management</span>
+            <span class="tag">Organizational Culture</span>
+            <span class="tag">Employee Engagement</span>
+            <span class="tag">SMART Goal Development</span>
+            <span class="tag">Self-Assessment</span>
+            <span class="tag">Professional Accountability</span>
+            <span class="tag">Continuous Improvement</span>
+            <span class="tag">Collaborative Decision-Making</span>
+            <span class="tag">Leadership Development</span>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Personal Leadership Reflection</h2>
+
+        <p>
+            Completing this leadership profile reinforced
+            my understanding that leadership is an
+            ongoing process of learning, reflection,
+            adaptation, and personal growth.
+        </p>
+
+        <p>
+            My objective is not to abandon the empathy,
+            collaboration, and relationship-building
+            qualities that define my leadership identity,
+            but to strengthen them through greater
+            confidence, resilience, assertiveness,
+            and accountability.
+        </p>
+
+        <p>
+            I intend to continue applying these principles
+            throughout my professional career, supporting
+            the development of others while continuously
+            improving my own effectiveness as a leader.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Original Academic Artifact</h2>
+
+        <div class="card">
+
+            <h3>Personal Leadership Profile — Final Paper</h3>
+
+            <p>
+                LDR 308: Leadership Development
+            </p>
+
+            <p>
+                The original eight-page academic paper
+                includes my leadership philosophy,
+                assessment results, future leadership
+                vision, development plan, self-assessment
+                strategy, and academic references.
+            </p>
+
+            <span class="status">
+                Original paper pending upload
+            </span>
+
+        </div>
+
+    </section>
+
+    <section class="references">
+
+        <h2>Academic References</h2>
+
+        <p>
+            References adapted from the original
+            Personal Leadership Profile paper.
+        </p>
+
+        <ul>
+
+            <li>
+                Duckworth, A. L. (2013).
+                <em>Grit: The power of passion and perseverance.</em>
+                <a href="https://www.youtube.com/watch?v=H14bBuluwB8"
+                   target="_blank" rel="noopener">
+                    View Presentation
+                </a>
+            </li>
+
+            <li>
+                Farkas, J. (2020).
+                <em>LDR382 motivation and rewards.</em>
+                <a href="https://www.youtube.com/watch?v=dVEdTSR6MvM"
+                   target="_blank" rel="noopener">
+                    View Lecture
+                </a>
+            </li>
+
+            <li>
+                Farkas, J. (2021).
+                <em>LDR308 culture.</em>
+                <a href="https://www.youtube.com/watch?v=r5HmULfHrNk"
+                   target="_blank" rel="noopener">
+                    View Lecture
+                </a>
+            </li>
+
+            <li>
+                Middlebrooks, A., Allen, S., McNutt, M.,
+                &amp; Morrison, J. (2024).
+                <em>Discovering leadership: Designing your success</em>
+                (2nd ed.). Sage Publishing.
+            </li>
+
+            <li>
+                99U. (2012).
+                <em>Simon Sinek: If you don't understand
+                people, you don't understand business.</em>
+                <a href="https://www.youtube.com/watch?v=llKvV8_T95M"
+                   target="_blank" rel="noopener">
+                    View Presentation
+                </a>
+            </li>
+
+        </ul>
+
+        <a class="button" href="../index.html#projects">
+            Back to Academic Projects
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+
+    Dylan Lightfoot | Professional &amp; Academic Portfolio
+
+    <br>
+
+    LDR 308 | Personal Leadership Profile
+
+</footer>
+
+</body>
+</html>

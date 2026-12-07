@@ -1,0 +1,1392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisco IOS Router ACL Security | Dylan Lightfoot</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b111c;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        nav {
+            background: #0b111c;
+            border-bottom: 1px solid #334155;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            padding: 75px 8%;
+            background: linear-gradient(120deg, #0b111c, #10283b);
+            border-bottom: 1px solid #334155;
+        }
+
+        .eyebrow {
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        h2 {
+            border-left: 4px solid #0284c7;
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            color: #38bdf8;
+            margin-top: 0;
+        }
+
+        p {
+            color: #cbd5e1;
+        }
+
+        .hero p {
+            max-width: 850px;
+            font-size: 18px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 25px;
+        }
+
+        section {
+            padding: 35px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 4px;
+            background: #10283b;
+            border: 1px solid #245475;
+            border-radius: 6px;
+            color: #38bdf8;
+            font-size: 13px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #087ba5;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .button:hover {
+            background: #0369a1;
+        }
+
+        .topology {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        svg {
+            width: 100%;
+            min-width: 650px;
+            height: auto;
+        }
+
+        .caption {
+            font-size: 14px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            color: #38bdf8;
+            background: #111827;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        pre {
+            background: #080d16;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            color: #7dd3fc;
+            font-size: 14px;
+        }
+
+        .note {
+            background: #111827;
+            border-left: 4px solid #38bdf8;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .permit {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .deny {
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        .rule {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .rule-permit {
+            border-left: 4px solid #4ade80;
+        }
+
+        .rule-deny {
+            border-left: 4px solid #f87171;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 45px 6%;
+            }
+
+            nav {
+                padding: 15px;
+            }
+
+            main {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="../index.html">DL | Portfolio</a>
+    <a href="../index.html#projects">Back to Projects</a>
+</nav>
+
+<header class="hero">
+
+    <div class="eyebrow">
+        Academic Project | Network Security
+    </div>
+
+    <h1>Cisco IOS Router ACLs &amp; Network Security</h1>
+
+    <h3>Object-Based Access Control and Network Traffic Filtering</h3>
+
+    <p>
+        A Cisco GNS3 network security lab demonstrating
+        named extended access control lists, network object
+        groups, selective ICMP permissions, traffic filtering,
+        network segmentation, and security event logging.
+    </p>
+
+    <div>
+        <span class="tag">GNS3</span>
+        <span class="tag">Cisco IOS 15.4</span>
+        <span class="tag">Extended ACLs</span>
+        <span class="tag">Object Groups</span>
+        <span class="tag">ICMP</span>
+        <span class="tag">DHCP</span>
+        <span class="tag">Network Security</span>
+    </div>
+
+    <a class="button" href="#topology">
+        Explore Network Topology
+    </a>
+
+</header>
+
+<main>
+
+    <section>
+
+        <h2>Project Overview</h2>
+
+        <p>
+            This project was developed as part of my CYS 484
+            academic coursework. The lab focused on implementing
+            router-based access control policies to regulate
+            communication between separate IPv4 networks.
+        </p>
+
+        <p>
+            The security policy restricts traffic originating
+            from the 192.168.100.0/24 network toward the
+            192.168.1.0/24 network, while allowing a specific
+            authorized host to initiate ICMP echo requests
+            toward the protected network.
+        </p>
+
+        <p>
+            Network object groups simplify the organization
+            of hosts and subnets, while a named extended
+            access control list defines the permitted and
+            restricted communication paths.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Environment</h3>
+                <p>
+                    GNS3 virtual networking environment
+                    consisting of one Cisco IOS router,
+                    two switches, two virtual PCs,
+                    and a cloud network connection.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Primary Objective</h3>
+                <p>
+                    Implement granular network traffic
+                    filtering through named extended ACLs
+                    and reusable network object groups.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Project Category</h3>
+                <p>
+                    Network security, infrastructure
+                    protection, access control, and
+                    enterprise networking.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="topology">
+
+        <h2>Network Topology</h2>
+
+        <div class="topology">
+
+            <svg viewBox="0 0 900 590"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Cisco router connecting two local networks with an inbound access control list on Ethernet0/0">
+
+                <!-- Network connections -->
+
+                <g stroke="#94a3b8"
+                   stroke-width="3"
+                   fill="none">
+
+                    <path d="M450 90 V165"/>
+                    <path d="M380 200 L190 340"/>
+                    <path d="M520 200 L710 340"/>
+                    <path d="M190 395 V475"/>
+                    <path d="M710 395 V475"/>
+
+                </g>
+
+                <!-- Cloud -->
+
+                <rect x="365" y="25"
+                      width="170" height="65"
+                      rx="15"
+                      fill="#12344b"
+                      stroke="#38bdf8"/>
+
+                <text x="450" y="52"
+                      text-anchor="middle"
+                      fill="#38bdf8"
+                      font-size="18"
+                      font-weight="bold">Cloud1</text>
+
+                <text x="450" y="74"
+                      text-anchor="middle"
+                      fill="#cbd5e1"
+                      font-size="13">virbr0</text>
+
+                <text x="465" y="120"
+                      fill="#cbd5e1"
+                      font-size="13">Ethernet0/1</text>
+
+                <text x="465" y="140"
+                      fill="#cbd5e1"
+                      font-size="13">DHCP</text>
+
+                <!-- Router -->
+
+                <rect x="380" y="165"
+                      width="140" height="70"
+                      rx="12"
+                      fill="#12344b"
+                      stroke="#38bdf8"/>
+
+                <text x="450" y="194"
+                      text-anchor="middle"
+                      fill="#38bdf8"
+                      font-size="20"
+                      font-weight="bold">R1</text>
+
+                <text x="450" y="216"
+                      text-anchor="middle"
+                      fill="#cbd5e1"
+                      font-size="13">Cisco IOS 15.4</text>
+
+                <!-- Router interface information -->
+
+                <g fill="#cbd5e1"
+                   font-size="14"
+                   text-anchor="middle">
+
+                    <text x="220" y="205">Ethernet0/0</text>
+                    <text x="220" y="225">192.168.100.1/24</text>
+
+                    <text x="680" y="205">Ethernet0/2</text>
+                    <text x="680" y="225">192.168.1.1/24</text>
+
+                </g>
+
+                <!-- ACL enforcement point -->
+
+                <rect x="225" y="265"
+                      width="160" height="45"
+                      rx="8"
+                      fill="#164e63"
+                      stroke="#38bdf8"/>
+
+                <text x="305" y="283"
+                      text-anchor="middle"
+                      fill="#e0f2fe"
+                      font-size="14"
+                      font-weight="bold">INBOUND ACL</text>
+
+                <text x="305" y="300"
+                      text-anchor="middle"
+                      fill="#7dd3fc"
+                      font-size="11">Applied on R1 E0/0</text>
+
+                <!-- Switches -->
+
+                <g fill="#1e293b"
+                   stroke="#64748b">
+
+                    <rect x="120" y="340"
+                          width="140" height="55" rx="8"/>
+
+                    <rect x="640" y="340"
+                          width="140" height="55" rx="8"/>
+
+                </g>
+
+                <g fill="#e2e8f0"
+                   font-size="17"
+                   text-anchor="middle">
+
+                    <text x="190" y="373">SW1</text>
+                    <text x="710" y="373">SW2</text>
+
+                </g>
+
+                <!-- Subnet information -->
+
+                <g fill="#cbd5e1"
+                   font-size="14"
+                   text-anchor="middle">
+
+                    <text x="190" y="420">192.168.100.0/24</text>
+                    <text x="710" y="420">192.168.1.0/24</text>
+
+                    <text x="190" y="442">Restricted Network</text>
+                    <text x="710" y="442">Protected Network</text>
+
+                </g>
+
+                <!-- Virtual PCs -->
+
+                <g fill="#1e293b"
+                   stroke="#94a3b8">
+
+                    <rect x="140" y="475"
+                          width="100" height="50" rx="6"/>
+
+                    <rect x="660" y="475"
+                          width="100" height="50" rx="6"/>
+
+                </g>
+
+                <g fill="#e2e8f0"
+                   font-size="16"
+                   text-anchor="middle">
+
+                    <text x="190" y="506">PC1</text>
+                    <text x="710" y="506">PC2</text>
+
+                </g>
+
+                <g fill="#7dd3fc"
+                   font-size="14"
+                   text-anchor="middle">
+
+                    <text x="190" y="548">192.168.100.254</text>
+                    <text x="190" y="568">Authorized ICMP Source</text>
+
+                    <text x="710" y="548">DHCP Client</text>
+                    <text x="710" y="568">Inside Network Host</text>
+
+                </g>
+
+            </svg>
+
+            <p class="caption">
+                Logical network topology reconstructed from
+                the original GNS3 project and saved device
+                configurations. The inbound ACL is applied
+                to Ethernet0/0 on R1.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Technical Implementation</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Named Extended ACLs</h3>
+                <p>
+                    Configured a named extended ACL called
+                    INBOUND to classify traffic based on
+                    source addresses, destination addresses,
+                    protocols, and ICMP message types.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Network Object Groups</h3>
+                <p>
+                    Organized authorized hosts, restricted
+                    networks, and protected networks into
+                    reusable object groups.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Selective ICMP Access</h3>
+                <p>
+                    Permitted ICMP echo requests from
+                    192.168.100.254 toward the protected
+                    network while restricting other IP
+                    traffic from the source subnet.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Inbound Traffic Filtering</h3>
+                <p>
+                    Applied the access control policy
+                    inbound on Ethernet0/0 to evaluate
+                    traffic entering R1 from the
+                    restricted network.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Security Logging</h3>
+                <p>
+                    Enabled logging on the deny rule
+                    to provide visibility into traffic
+                    matching the restricted communication
+                    policy.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>DHCP Services</h3>
+                <p>
+                    Configured dynamic IP address
+                    assignment, default gateway information,
+                    DNS servers, and excluded addresses
+                    for the protected network.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>IP Addressing Scheme</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>Interface</th>
+                        <th>IP Address</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>R1</td>
+                        <td>Ethernet0/0</td>
+                        <td>192.168.100.1/24</td>
+                        <td>Restricted network gateway</td>
+                    </tr>
+
+                    <tr>
+                        <td>R1</td>
+                        <td>Ethernet0/1</td>
+                        <td>DHCP</td>
+                        <td>Cloud network connection</td>
+                    </tr>
+
+                    <tr>
+                        <td>R1</td>
+                        <td>Ethernet0/2</td>
+                        <td>192.168.1.1/24</td>
+                        <td>Protected network gateway</td>
+                    </tr>
+
+                    <tr>
+                        <td>PC1</td>
+                        <td>Ethernet0</td>
+                        <td>192.168.100.254/24</td>
+                        <td>Authorized ICMP source</td>
+                    </tr>
+
+                    <tr>
+                        <td>PC2</td>
+                        <td>Ethernet0</td>
+                        <td>DHCP</td>
+                        <td>Protected network endpoint</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="caption">
+            Addressing information extracted from the original
+            saved Cisco IOS and virtual PC configurations.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Physical and Logical Connections</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Source Interface</th>
+                        <th>Destination</th>
+                        <th>Destination Interface</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>R1</td>
+                        <td>Ethernet0/0</td>
+                        <td>SW1</td>
+                        <td>Ethernet0/0</td>
+                    </tr>
+
+                    <tr>
+                        <td>SW1</td>
+                        <td>Ethernet1/0</td>
+                        <td>PC1</td>
+                        <td>Ethernet0</td>
+                    </tr>
+
+                    <tr>
+                        <td>R1</td>
+                        <td>Ethernet0/2</td>
+                        <td>SW2</td>
+                        <td>Ethernet0/2</td>
+                    </tr>
+
+                    <tr>
+                        <td>SW2</td>
+                        <td>Ethernet1/0</td>
+                        <td>PC2</td>
+                        <td>Ethernet0</td>
+                    </tr>
+
+                    <tr>
+                        <td>R1</td>
+                        <td>Ethernet0/1</td>
+                        <td>Cloud1</td>
+                        <td>virbr0</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Network Object Group Configuration</h2>
+
+        <p>
+            Object groups allow related hosts and networks
+            to be represented by descriptive names rather
+            than repeatedly entering individual addresses
+            within access control rules.
+        </p>
+
+        <h3>Authorized Host</h3>
+
+        <pre><code>object-group network AllowedHosts
+ host 192.168.100.254</code></pre>
+
+        <p>
+            Identifies the specific host permitted to initiate
+            ICMP echo requests toward the protected network.
+        </p>
+
+        <h3>Restricted Network</h3>
+
+        <pre><code>object-group network BannedNetworks
+ 192.168.100.0 255.255.255.0</code></pre>
+
+        <p>
+            Identifies the source subnet subject to the
+            broader traffic restriction.
+        </p>
+
+        <h3>Protected Network</h3>
+
+        <pre><code>object-group network InsideNetwork
+ 192.168.1.0 255.255.255.0</code></pre>
+
+        <p>
+            Defines the destination network protected by
+            the access control policy.
+        </p>
+
+        <div class="note">
+            <strong>Design Benefit:</strong>
+            Object groups improve configuration readability
+            and maintainability. Network administrators can
+            manage group membership without repeatedly
+            modifying individual ACL entries.
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Extended Access Control List</h2>
+
+        <p>
+            The following configuration represents the
+            named extended ACL extracted from the original
+            Cisco IOS startup configuration.
+        </p>
+
+        <pre><code>ip access-list extended INBOUND
+ permit icmp object-group AllowedHosts object-group InsideNetwork echo
+ deny ip object-group BannedNetworks object-group InsideNetwork log
+ permit ip any any</code></pre>
+
+        <h3>ACL Rule Processing</h3>
+
+        <div class="rule rule-permit">
+
+            <h3>Rule 01 | Permit Authorized ICMP</h3>
+
+            <p>
+                Allows ICMP echo requests from the
+                AllowedHosts object group toward the
+                InsideNetwork object group.
+            </p>
+
+            <span class="permit">PERMIT</span>
+
+        </div>
+
+        <div class="rule rule-deny">
+
+            <h3>Rule 02 | Deny Restricted Traffic</h3>
+
+            <p>
+                Blocks remaining IP traffic originating
+                from the BannedNetworks object group
+                toward the InsideNetwork object group.
+                Matching traffic is subject to ACL logging.
+            </p>
+
+            <span class="deny">DENY AND LOG</span>
+
+        </div>
+
+        <div class="rule rule-permit">
+
+            <h3>Rule 03 | Permit Remaining Traffic</h3>
+
+            <p>
+                Permits IP traffic that does not match
+                either of the preceding rules.
+            </p>
+
+            <span class="permit">PERMIT</span>
+
+        </div>
+
+        <div class="note">
+            <strong>First-Match Processing:</strong>
+            Cisco IOS ACL entries are evaluated sequentially.
+            Once traffic matches an entry, the associated
+            action is applied. The authorized ICMP exception
+            must therefore appear before the broader deny
+            rule because the authorized host is also a
+            member of the restricted subnet.
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Interface-Level ACL Enforcement</h2>
+
+        <p>
+            The access control list is applied inbound
+            on Ethernet0/0, which connects R1 to the
+            192.168.100.0/24 network.
+        </p>
+
+        <pre><code>interface Ethernet0/0
+ ip address 192.168.100.1 255.255.255.0
+ ip access-group INBOUND in</code></pre>
+
+        <h3>Protected Network Interface</h3>
+
+        <pre><code>interface Ethernet0/2
+ ip address 192.168.1.1 255.255.255.0</code></pre>
+
+        <h3>Cloud Network Interface</h3>
+
+        <pre><code>interface Ethernet0/1
+ ip address dhcp</code></pre>
+
+        <p>
+            Applying the ACL inbound on the source-facing
+            interface allows restricted traffic to be
+            filtered before it is forwarded toward
+            the protected network.
+        </p>
+
+        <div class="note">
+            The INBOUND ACL is not a global or stateful
+            firewall policy. It evaluates packets entering
+            Ethernet0/0 and does not automatically inspect
+            traffic entering other router interfaces.
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Expected Traffic Filtering Results</h2>
+
+        <p>
+            The following scenarios illustrate the expected
+            ACL decisions based on the saved configuration.
+            All scenarios assume traffic enters R1 through
+            Ethernet0/0.
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Destination</th>
+                        <th>Traffic Type</th>
+                        <th>Expected ACL Decision</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>192.168.100.254</td>
+                        <td>192.168.1.20</td>
+                        <td>ICMP Echo</td>
+                        <td class="permit">Permit</td>
+                    </tr>
+
+                    <tr>
+                        <td>192.168.100.254</td>
+                        <td>192.168.1.20</td>
+                        <td>TCP / SSH</td>
+                        <td class="deny">Deny and Log</td>
+                    </tr>
+
+                    <tr>
+                        <td>192.168.100.254</td>
+                        <td>192.168.1.20</td>
+                        <td>TCP / HTTPS</td>
+                        <td class="deny">Deny and Log</td>
+                    </tr>
+
+                    <tr>
+                        <td>192.168.100.50</td>
+                        <td>192.168.1.20</td>
+                        <td>ICMP Echo</td>
+                        <td class="deny">Deny and Log</td>
+                    </tr>
+
+                    <tr>
+                        <td>192.168.100.50</td>
+                        <td>192.168.1.20</td>
+                        <td>UDP</td>
+                        <td class="deny">Deny and Log</td>
+                    </tr>
+
+                    <tr>
+                        <td>192.168.100.254</td>
+                        <td>192.168.1.20</td>
+                        <td>ICMP Echo Reply</td>
+                        <td class="deny">Deny and Log</td>
+                    </tr>
+
+                    <tr>
+                        <td>192.168.100.50</td>
+                        <td>8.8.8.8</td>
+                        <td>IP Traffic</td>
+                        <td class="permit">Permit</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="caption">
+            Illustrative test scenarios derived from ACL logic.
+            Example host addresses are not confirmed DHCP
+            assignments or additional deployed lab devices.
+            An ACL permit does not guarantee end-to-end
+            connectivity.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>DHCP Configuration</h2>
+
+        <p>
+            R1 provides DHCP services to the protected
+            192.168.1.0/24 network. PC2 is configured
+            to obtain its network settings dynamically.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Network Settings</h3>
+                <p>Network: 192.168.1.0/24</p>
+                <p>Gateway: 192.168.1.1</p>
+                <p>Subnet Mask: 255.255.255.0</p>
+            </div>
+
+            <div class="card">
+                <h3>Address Allocation</h3>
+                <p>Excluded: 192.168.1.1 - 192.168.1.9</p>
+                <p>Available: 192.168.1.10 - 192.168.1.254</p>
+                <p>Client: PC2</p>
+            </div>
+
+            <div class="card">
+                <h3>DNS Services</h3>
+                <p>Primary DNS: 8.8.8.8</p>
+                <p>Secondary DNS: 8.8.4.4</p>
+                <p>Domain: nku.edu</p>
+            </div>
+
+        </div>
+
+        <h3 style="margin-top: 30px;">Cisco IOS DHCP Pool</h3>
+
+        <pre><code>ip dhcp excluded-address 192.168.1.1 192.168.1.9
+
+ip dhcp pool 192.168.1.0/24
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.1
+ domain-name nku.edu
+ dns-server 8.8.8.8 8.8.4.4</code></pre>
+
+        <h3>Virtual PC Configuration</h3>
+
+        <p>
+            PC1 uses static addressing, while PC2 obtains
+            its configuration through DHCP.
+        </p>
+
+        <pre><code>PC1:
+set pcname PC1
+ip 192.168.100.254 192.168.100.1 24
+
+PC2:
+set pcname PC2
+dhcp</code></pre>
+
+    </section>
+
+    <section>
+
+        <h2>Network Verification and Troubleshooting</h2>
+
+        <p>
+            A structured troubleshooting workflow can
+            help isolate interface, addressing, routing,
+            DHCP, and access control policy issues.
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Command</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td><code>show ip interface brief</code></td>
+                        <td>Verify interface status and IP addressing.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show ip interface Ethernet0/0</code></td>
+                        <td>Verify the inbound ACL assignment.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show access-lists</code></td>
+                        <td>Inspect configured ACLs and match counters.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show ip access-lists INBOUND</code></td>
+                        <td>Inspect the named extended ACL.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show object-group</code></td>
+                        <td>Inspect configured object group membership.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show logging</code></td>
+                        <td>Review buffered security and system events.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show ip route</code></td>
+                        <td>Inspect available network routes.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show ip dhcp binding</code></td>
+                        <td>Inspect dynamically assigned IP addresses.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>show ip dhcp pool</code></td>
+                        <td>Verify DHCP pool utilization.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>ping</code></td>
+                        <td>Test ICMP connectivity and generate matching traffic.</td>
+                    </tr>
+
+                    <tr>
+                        <td><code>traceroute</code></td>
+                        <td>Investigate network forwarding and reachability.</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <h3 style="margin-top: 30px;">Troubleshooting Methodology</h3>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>01 | Physical and Interface Status</h3>
+                <p>
+                    Verify that the relevant interfaces
+                    are operational and connected to
+                    the correct network devices.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>02 | IP Addressing</h3>
+                <p>
+                    Confirm endpoint addressing, subnet
+                    masks, default gateways, and DHCP
+                    assignments.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>03 | ACL Placement</h3>
+                <p>
+                    Confirm that INBOUND is applied to
+                    Ethernet0/0 in the intended direction.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>04 | Policy Evaluation</h3>
+                <p>
+                    Review object group membership,
+                    rule ordering, protocol selection,
+                    and source and destination networks.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>05 | Traffic Testing</h3>
+                <p>
+                    Generate permitted and restricted
+                    traffic within the isolated lab
+                    environment to evaluate ACL behavior.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>06 | Logs and Counters</h3>
+                <p>
+                    Inspect ACL match counters and
+                    buffered logs to determine which
+                    rules are processing the traffic.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="note">
+            <strong>Verification Status:</strong>
+            This portfolio documents the original saved
+            GNS3 topology, Cisco IOS startup configurations,
+            and virtual PC configurations. Live connectivity,
+            DHCP leases, ACL counters, and security logs
+            have not been independently revalidated for
+            this portfolio publication.
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Security Considerations</h2>
+
+        <p>
+            Router-based access control provides an
+            important layer of network protection.
+            However, production security policies should
+            account for additional traffic paths,
+            application requirements, and security risks.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>Original Lab Implementation</h3>
+
+                <ul>
+                    <li>Named extended ACL</li>
+                    <li>Network object groups</li>
+                    <li>Selective ICMP permissions</li>
+                    <li>Inbound interface filtering</li>
+                    <li>Explicit deny rule with logging</li>
+                    <li>Explicit permit for remaining traffic</li>
+                </ul>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Production Recommendations</h3>
+
+                <ul>
+                    <li>Least-privilege access policies</li>
+                    <li>Explicitly defined permitted services</li>
+                    <li>Centralized security logging</li>
+                    <li>Source address validation</li>
+                    <li>Stateful firewall inspection</li>
+                    <li>Regular ACL auditing</li>
+                    <li>Supported network operating systems</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="note">
+            <strong>Security Limitation:</strong>
+            The final permit ip any any statement allows
+            all traffic not matched by the preceding
+            rules. This supports the specific academic
+            lab objective but should not be interpreted
+            as a comprehensive default-deny security
+            policy.
+        </div>
+
+        <div class="note">
+            <strong>Host Identification:</strong>
+            The authorized host is identified by its
+            source IP address. An IP address alone
+            does not establish a trusted user or
+            device identity. Additional controls
+            would be necessary to mitigate source
+            address spoofing.
+        </div>
+
+        <p>
+            Production recommendations represent proposed
+            improvements and were not implemented in the
+            original saved academic lab.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Related Network Security Projects</h2>
+
+        <p>
+            This project complements my other network
+            security labs by demonstrating how access
+            control can be implemented directly within
+            routing infrastructure.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>Cisco ASA Transparent Firewall</h3>
+
+                <p>
+                    Firewall architecture and traffic
+                    inspection within a Layer 2
+                    network environment.
+                </p>
+
+                <a class="button"
+                   href="asa-transparent-firewall.html">
+                    View Firewall Project
+                </a>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Layer 2 Network Security</h3>
+
+                <p>
+                    Network infrastructure hardening
+                    through DHCP snooping, port security,
+                    VLAN segmentation, and BPDU Guard.
+                </p>
+
+                <a class="button"
+                   href="layer2-network-security.html">
+                    View Layer 2 Project
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Skills Demonstrated</h2>
+
+        <div>
+
+            <span class="tag">Cisco IOS Configuration</span>
+            <span class="tag">Extended ACLs</span>
+            <span class="tag">Network Object Groups</span>
+            <span class="tag">Traffic Filtering</span>
+            <span class="tag">ICMP</span>
+            <span class="tag">Network Segmentation</span>
+            <span class="tag">IPv4 Addressing</span>
+            <span class="tag">Subnetting</span>
+            <span class="tag">DHCP Configuration</span>
+            <span class="tag">Security Logging</span>
+            <span class="tag">Network Troubleshooting</span>
+            <span class="tag">Network Virtualization</span>
+            <span class="tag">Infrastructure Security</span>
+            <span class="tag">Technical Documentation</span>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Professional Relevance</h2>
+
+        <p>
+            This project complements my professional
+            experience as a Site Reliability Technical Lead
+            by demonstrating my understanding of network
+            traffic policies, infrastructure security,
+            and structured troubleshooting.
+        </p>
+
+        <p>
+            Understanding how access control policies
+            affect network communication is particularly
+            valuable when investigating infrastructure
+            connectivity issues. Misconfigured ACLs,
+            incorrect rule ordering, and unexpected
+            traffic restrictions can contribute to
+            service disruptions.
+        </p>
+
+        <p>
+            Developing the ability to distinguish
+            security policy restrictions from routing,
+            addressing, and physical connectivity issues
+            supports efficient troubleshooting and
+            contributes to reducing mean time to
+            resolution (MTTR) in enterprise infrastructure
+            environments.
+        </p>
+
+        <a class="button" href="../index.html#projects">
+            Back to Academic Projects
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+
+    Dylan Lightfoot | Professional &amp; Academic Portfolio
+
+    <br>
+
+    CYS 484 | Cisco IOS Router ACL Security Lab
+
+</footer>
+
+</body>
+</html>
